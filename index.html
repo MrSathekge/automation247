@@ -877,7 +877,8 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
   .it-strip{padding:10px 12px;gap:9px}
   .it-strip-amt{padding:4px 8px}
   .it-strip-text{line-height:1.4}
-  .it-strip-go{display:none}
+  .it-strip-go{flex-basis:100%;justify-content:center;background:var(--it-accent-ink);color:var(--it-accent);
+    border-radius:5px;padding:9px 10px;font-size:12px;font-weight:600;opacity:1}
 }
 @media (max-width:400px){
   .brand svg{width:27px;height:27px}
@@ -1068,10 +1069,10 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
 <div id="services" hidden>
 
   <section class="wrap it-striprow" data-nosnippet>
-    <a class="it-strip" href="#it-referral">
+    <a class="it-strip" href="#refLink">
       <span class="it-strip-amt">R500</span>
       <span class="it-strip-text"><strong>Refer us a business and we pay you R500 cash</strong> &mdash; as soon as your referral pays the deposit.</span>
-      <span class="it-strip-go">how it works
+      <span class="it-strip-go">get your R500 link
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
@@ -1397,7 +1398,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
         <h3>Send us a business. We send you R500.</h3>
         <p>Not just our customers &mdash; <strong>anyone</strong>. Point a business our way and as soon as your referral pays the deposit, we pay you <strong>R500 cash</strong>. No cap on how many. No forms to fill in. Just tell them to give us your name.</p>
         <div class="it-reflink" id="refLink">
-          <label for="refName">Or get your own R500 link to share</label>
+          <label for="refName">Get your own R500 link to share</label>
           <div class="it-reflink-row">
             <input id="refName" type="text" maxlength="30" placeholder="Your first name" autocomplete="given-name">
             <button class="it-btn it-btn-solid" type="button" id="refMake">Get my link</button>
@@ -2513,7 +2514,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
   var SECTION_OF = {
     'it-work': 'services', 'webquote': 'services', 'it-referral': 'services',
     'it-pricing': 'services', 'it-petal': 'services', 'it-refsec': 'services',
-    'it-rates': 'services'
+    'it-rates': 'services', 'refLink': 'services'
   };
   var TITLES = {
     services: 'Web Design & Business Automation, South Africa | Automation247',
