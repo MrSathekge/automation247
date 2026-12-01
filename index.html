@@ -455,6 +455,19 @@ input:focus,select:focus{border-color:var(--it-accent);outline:none}
 .it-referral h3{font-size:clamp(21px,2.6vw,26px);font-weight:600;letter-spacing:-.5px;margin-bottom:8px}
 .it-referral p{font-size:15.5px;color:var(--it-dim)}
 .it-referral strong{color:var(--it-text);font-weight:600}
+/* referral: make-your-own link */
+.it-reflink{margin-top:18px;padding-top:16px;border-top:1px dashed var(--it-accent)}
+.it-reflink label{display:block;font-family:var(--it-mono);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--it-accent);margin-bottom:8px}
+.it-reflink-row{display:flex;gap:8px;flex-wrap:wrap}
+.it-reflink-row input{flex:1 1 180px;min-width:0;font-family:var(--it-sans);font-size:15.5px;color:var(--it-text);
+  background:var(--it-panel);border:1px solid var(--it-line);border-radius:5px;padding:11px 13px}
+.it-reflink-row input:focus{outline:none;border-color:var(--it-accent)}
+.it-reflink-err{color:var(--it-bad);font-size:13.5px;margin-top:6px!important}
+.it-reflink-out{margin-top:12px}
+.it-reflink-url{display:block;font-family:var(--it-mono);font-size:14px;color:var(--it-text);background:var(--it-panel);
+  border:1px solid var(--it-line);border-radius:5px;padding:10px 12px;overflow-wrap:anywhere}
+.it-reflink-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.it-reflink-note{font-size:13.5px!important;margin-top:8px!important}
 
 /* form */
 .it-form{margin-top:26px}
@@ -1383,6 +1396,22 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
       <div>
         <h3>Send us a business. We send you R500.</h3>
         <p>Not just our customers &mdash; <strong>anyone</strong>. Point a business our way and as soon as your referral pays the deposit, we pay you <strong>R500 cash</strong>. No cap on how many. No forms to fill in. Just tell them to give us your name.</p>
+        <div class="it-reflink" id="refLink">
+          <label for="refName">Or get your own R500 link to share</label>
+          <div class="it-reflink-row">
+            <input id="refName" type="text" maxlength="30" placeholder="Your first name" autocomplete="given-name">
+            <button class="it-btn it-btn-solid" type="button" id="refMake">Get my link</button>
+          </div>
+          <p class="it-reflink-err" id="refErr" role="alert" hidden></p>
+          <div class="it-reflink-out" id="refOut" hidden>
+            <code class="it-reflink-url" id="refUrl"></code>
+            <div class="it-reflink-btns">
+              <button class="it-btn it-btn-line" type="button" id="refCopy">Copy link</button>
+              <a class="it-btn it-btn-solid" id="refShare" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+            </div>
+            <p class="it-reflink-note">Anyone who enquires through your link comes to us with your name on it. You get R500 when they pay their deposit.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1460,7 +1489,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
     <h2>What we collect</h2>
     <ul>
       <li><strong>The enquiry form:</strong> your name, business name, email, phone number (optional), the package you picked and your message.</li>
-      <li><strong>Referrals:</strong> if you tell us who sent you, their name and number. Please only add someone who is happy for us to contact them; we use it only to pay their R500.</li>
+      <li><strong>Referrals:</strong> if you tell us who sent you, their name and number. Please only add someone who is happy for us to contact them; we use it only to pay their R500. If you arrive through someone's referral link, their first name is in the link and fills in the &ldquo;Who sent you?&rdquo; box for you.</li>
       <li><strong>When you contact us another way</strong> (WhatsApp, email or a booked call): whatever you send us in that conversation.</li>
       <li><strong>Client work:</strong> if you become a client, the details we need to quote, invoice and build for you.</li>
     </ul>
@@ -2554,6 +2583,74 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
 
 
 
+/* ---- R500 referral links: make one, and honour one ----
+   Making: a first name becomes automation247.co.za/?ref=Name, with copy and
+   WhatsApp share buttons. Only a first name ever goes in the link.
+   Honouring: a visitor who arrives with ?ref=Name gets the "Who sent you?"
+   box filled in, and our WhatsApp links open with "Hi Automation247! Name sent me".
+   Nothing is stored; it is read from the address each time. */
+(function(){
+  var SITE = 'https://automation247.co.za/';
+  var WA = 'https://wa.me/27785577643';
+  function clean(v){
+    return String(v || '').replace(/[^A-Za-z\u00C0-\u024F' -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+  }
+
+  /* honour an incoming link */
+  var incoming = '';
+  try { incoming = clean(new URLSearchParams(location.search).get('ref')); } catch(e){}
+  if(incoming){
+    var ref = document.getElementById('wref');
+    if(ref && !ref.value) ref.value = incoming + ' (referral link)';
+    var hi = encodeURIComponent('Hi Automation247! ' + incoming + ' sent me');
+    document.querySelectorAll('a[href^="' + WA + '"]').forEach(function(a){
+      if(a.getAttribute('href') === WA) a.setAttribute('href', WA + '?text=' + hi);
+    });
+  }
+
+  /* make a link */
+  var name = document.getElementById('refName');
+  var make = document.getElementById('refMake');
+  var out  = document.getElementById('refOut');
+  var url  = document.getElementById('refUrl');
+  var err  = document.getElementById('refErr');
+  var copy = document.getElementById('refCopy');
+  var share = document.getElementById('refShare');
+  if(!name || !make) return;
+  var link = '';
+
+  function build(){
+    var n = clean(name.value);
+    if(!n){
+      err.textContent = 'Type your first name first.';
+      err.hidden = false; out.hidden = true; name.focus();
+      return;
+    }
+    err.hidden = true;
+    link = SITE + '?ref=' + encodeURIComponent(n);
+    url.textContent = link;
+    var msg = 'Need a website, to be found on Google, or your admin done automatically? ' +
+              'Automation247 sorts it out, for any size of business or side hustle. Have a look: ' + link;
+    share.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(msg));
+    copy.textContent = 'Copy link';
+    out.hidden = false;
+  }
+  make.addEventListener('click', build);
+  name.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); build(); } });
+
+  copy.addEventListener('click', function(){
+    if(!link) return;
+    function done(){ copy.textContent = 'Copied \u2713'; }
+    function fallback(){
+      var r = document.createRange(); r.selectNodeContents(url);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand('copy'); done(); } catch(e){ copy.textContent = 'Select and copy'; }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done, fallback);
+    } else { fallback(); }
+  });
+})();
 </script>
 </body>
 </html>
