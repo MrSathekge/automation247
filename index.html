@@ -1892,10 +1892,21 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
     };
 
     busy(true);
+    /* never leave the button on "Sending..." forever: give up after 20 s
+       and offer the WhatsApp copy instead (the email may still arrive) */
+    var ctl = window.AbortController ? new AbortController() : null;
+    var slow = false;
+    var timer = setTimeout(function(){
+      slow = true;
+      if(ctl) ctl.abort();
+      busy(false);
+      showErr('This is taking too long to send from here.', true);
+    }, 20000);
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
     })
     .then(function(r){
       return r.json().catch(function(){ return {}; }).then(function(j){
@@ -1904,11 +1915,15 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
       });
     })
     .then(function(){
+      clearTimeout(timer);
+      if(slow) return;
       busy(false);
       finish(name + ', thank you \u2014 it is in our inbox. We will reply to ' + email + ' today'
         + (ref ? ', and let ' + ref.split(' ')[0] + ' know about their R500 once you are signed up.' : '.'));
     })
     .catch(function(){
+      clearTimeout(timer);
+      if(slow) return;
       busy(false);
       showErr('That did not send from here.', true);
     });
