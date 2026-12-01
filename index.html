@@ -1480,7 +1480,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
   <article class="pv">
     <span class="it-eyebrow">// privacy</span>
     <h1>Privacy policy</h1>
-    <p class="pv-date">Last updated 28 November 2026</p>
+    <p class="pv-date">Last updated 1 December 2026</p>
     <p class="pv-lede">The short version: we only collect what you send us, we use it to reply to you and do the work you ask for, and we never sell it or add you to a mailing list.</p>
 
     <h2>Who we are</h2>
@@ -1516,7 +1516,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
     <h2>Who helps us handle it</h2>
     <p>We use a few trusted services to run the business. They only process your information so that we can reply to you or do the work:</p>
     <ul>
-      <li><strong>FormSubmit</strong> delivers the enquiry form to our inbox.</li>
+      <li><strong>Web3Forms</strong> delivers the enquiry form to our inbox.</li>
       <li><strong>Zoho</strong> runs our email and our booking page.</li>
       <li><strong>WhatsApp</strong> (Meta), if you message us there.</li>
       <li><strong>GitHub</strong> hosts the website, and <strong>Google</strong> supplies the fonts.</li>
@@ -1774,13 +1774,15 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
   var err  = document.getElementById('wErr');
   var send = document.getElementById('wSend');
   if(!form) return;
-  /* Enquiries go to the info@ mailbox through FormSubmit - this page has no
-     server of its own. The first submission from the live domain makes
-     FormSubmit email info@ an activation link; nothing is forwarded until it
-     is clicked. Until then, and whenever sending fails, the same answers are
-     handed to the visitor as a WhatsApp message, so an enquiry is never
-     silently lost. */
-  var ENDPOINT  = 'https://formsubmit.co/ajax/info@automation247.co.za';
+  /* Enquiries go to the info@ mailbox through Web3Forms - this page has no
+     server of its own. (Moved from FormSubmit on 1 Dec 2026: it often took
+     10-30 s to answer.) Whenever sending fails or takes over 20 s, the same
+     answers are handed to the visitor as a WhatsApp message, so an enquiry
+     is never silently lost. */
+  var ENDPOINT  = 'https://api.web3forms.com/submit';
+  /* Web3Forms access key: public by design (it only lets this form send to
+     info@); kept in the password manager as 'Web3Forms - Automation247 form key' */
+  var W3F_KEY   = 'f8f4e628-3d5b-4164-bcc6-4e5a07bb6a6c';
   var WA_NUMBER = '27785577643';
   var SEND_LABEL = send ? send.textContent : 'Send it through';
 
@@ -1885,10 +1887,11 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
       after: picked('wpack'),
       message: val('wmsg'),
       referred_by: ref,
-      _subject: 'Project enquiry - ' + name + (val('wbiz') ? ', ' + val('wbiz') : ''),
-      _replyto: email,
-      _template: 'table',
-      _captcha: 'false'
+      access_key: W3F_KEY,
+      subject: 'Project enquiry - ' + name + (val('wbiz') ? ', ' + val('wbiz') : ''),
+      from_name: 'Automation247 website',
+      replyto: email,
+      botcheck: ''
     };
 
     busy(true);
@@ -1910,7 +1913,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
     })
     .then(function(r){
       return r.json().catch(function(){ return {}; }).then(function(j){
-        /* FormSubmit answers {success:"true"}; before activation it answers "false" */
+        /* Web3Forms answers {success:true} */
         if(!r.ok || String(j.success) !== 'true') throw new Error('not sent');
       });
     })
