@@ -8,128 +8,154 @@
 <meta name="description" content="Demo one-page website for a medical scheme broker, built by Automation247. Placeholder details only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0E2A3B; --teal:#0F8B8D; --teal-d:#0B6F71; --mint:#E6F5F3; --sun:#F6B23C;
-  --ink:#14232E; --dim:#4D5E6A; --line:#DCE6EA; --bg:#F7FAFB; --card:#FFFFFF;
+  --ink:#1C2430;      /* deep navy-charcoal */
+  --ink-2:#2B3542;
+  --ivory:#FAF7F2;    /* page */
+  --sand:#F1EBE1;     /* soft panels */
+  --stone:#E3DACB;    /* lines */
+  --brass:#A8834A;    /* accent */
+  --brass-d:#8C6C3A;
+  --dim:#5B6470;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16.5px}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-.demo{background:var(--sun);color:#3A2600;font-size:13.5px;text-align:center;padding:8px 16px;font-weight:600}
-.demo a{font-weight:700}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.hdr{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--navy);text-decoration:none;letter-spacing:-.3px}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px}
-.logo small{display:block;font-weight:500;font-size:11.5px;color:var(--dim);letter-spacing:0}
-nav a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--dim);margin-left:22px}
-nav a:hover{color:var(--teal)}
-.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:13px 22px;border:2px solid transparent;cursor:pointer;font-family:inherit}
-.btn-wa{background:#1FAF57;color:#fff}
-.btn-wa:hover{background:#17964a}
-.btn-line{border-color:var(--navy);color:var(--navy);background:transparent}
-.btn-line:hover{background:var(--navy);color:#fff}
-.btn-sm{padding:9px 16px;font-size:14px}
-@media (max-width:820px){nav{display:none}}
-@media (max-width:520px){
-  .hdr{height:auto;padding:10px 0}
-  .logo{font-size:15px;gap:8px}
-  .logo small{display:none}
-  .logo i{width:30px;height:30px;font-size:17px}
-  .btn-sm{padding:8px 13px;font-size:13px;white-space:nowrap}
-  .demo{font-size:12px;padding:6px 12px}
-  .demo .long{display:none}
-  .hero{padding:44px 0 52px}
-}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.15}
 
-.hero{background:linear-gradient(135deg,var(--navy) 0%,#123C52 60%,var(--teal-d) 100%);color:#fff;padding:64px 0 72px;overflow:hidden;position:relative}
-.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(246,178,60,.35),transparent 65%)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
-.eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;letter-spacing:.3px}
-.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-1.2px;margin:18px 0 14px;font-weight:800}
-.hero h1 em{font-style:normal;color:var(--sun)}
-.hero p.lede{font-size:18px;color:#D7E6EC;max-width:34em}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero .btn-line{border-color:#fff;color:#fff}
-.hero .btn-line:hover{background:#fff;color:var(--navy)}
-.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:14px;color:#CFE2E8}
-.ticks span:before{content:"\2713";color:var(--sun);font-weight:800;margin-right:7px}
-.hero-card{background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.hero-card h3{font-size:17px;margin-bottom:4px}
-.hero-card p{font-size:14px;color:var(--dim)}
-.stat{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
-.stat:first-of-type{border-top:0}
-.stat b{flex:none;width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--teal-d);display:grid;place-items:center;font-size:19px}
-.stat strong{display:block;font-size:15px}
-.stat small{color:var(--dim);font-size:13.5px}
+.demo{background:var(--ink);color:#D9CDB8;font-size:12.5px;text-align:center;padding:8px 16px;letter-spacing:.2px}
+.demo a{color:#fff}
 
-section{padding:68px 0}
-.sec-h{max-width:640px;margin-bottom:34px}
-.sec-h .k{color:var(--teal);font-weight:700;font-size:13.5px;letter-spacing:1.2px;text-transform:uppercase}
-.sec-h h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;letter-spacing:-.8px;margin:8px 0 10px}
-.sec-h p{color:var(--dim)}
+header{background:rgba(250,247,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--stone);position:sticky;top:0;z-index:20}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono{width:40px;height:40px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--brass-d)}
+.logo b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--ink);line-height:1.1}
+.logo small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-top:3px}
+nav a{text-decoration:none;font-size:14px;color:var(--dim);margin-left:26px;letter-spacing:.2px}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;text-decoration:none;font-weight:500;font-size:15px;border-radius:2px;padding:14px 26px;border:1px solid transparent;cursor:pointer;font-family:var(--sans);letter-spacing:.2px;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--brass-d)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:10px 18px;font-size:14px}
+@media (max-width:860px){nav{display:none}}
 
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media (max-width:960px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.cards{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card .ic{width:44px;height:44px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-.card h3{font-size:17px;margin-bottom:6px}
-.card p{font-size:14.5px;color:var(--dim)}
+/* hero */
+.hero{padding:84px 0 92px;border-bottom:1px solid var(--stone)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+.kicker{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--brass-d)}
+.kicker:before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-size:clamp(36px,5.4vw,60px);margin:22px 0 22px}
+.hero h1 em{font-style:italic;color:var(--brass-d)}
+.lede{font-size:18px;color:var(--dim);max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.assure{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:26px;border-top:1px solid var(--stone);font-size:14px;color:var(--dim)}
+.assure span{display:flex;align-items:center;gap:8px}
+.assure span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+.panel{background:#fff;border:1px solid var(--stone);padding:34px;position:relative}
+.panel:before{content:"";position:absolute;inset:10px;border:1px solid var(--sand);pointer-events:none}
+.panel h3{font-size:24px;margin-bottom:6px}
+.panel p.sub{font-size:14.5px;color:var(--dim);margin-bottom:10px}
+.pt{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--sand)}
+.pt i{font-style:normal;font-family:var(--serif);font-size:15px;color:var(--brass-d);padding-top:2px}
+.pt strong{display:block;font-weight:600;font-size:15px}
+.pt small{font-size:14px;color:var(--dim)}
+
+/* sections */
+section{padding:92px 0}
+.sec-h{max-width:640px;margin-bottom:46px}
+.sec-h h2{font-size:clamp(28px,3.8vw,42px);margin:16px 0 14px}
+.sec-h p{color:var(--dim);font-size:17px}
+.alt{background:var(--sand)}
+
+.services{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--stone);border-left:1px solid var(--stone)}
+@media (max-width:960px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.services{grid-template-columns:1fr}}
+.svc{padding:30px 26px;border-right:1px solid var(--stone);border-bottom:1px solid var(--stone);background:var(--ivory)}
+.svc .n{font-family:var(--serif);font-size:14px;color:var(--brass-d);letter-spacing:1px}
+.svc h3{font-size:21px;margin:14px 0 10px}
+.svc p{font-size:15px;color:var(--dim)}
 
 /* quick check */
-.check{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.quiz{max-width:720px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px}
-.q{font-weight:700;font-size:18px;margin-bottom:14px}
-.prog{height:6px;background:var(--line);border-radius:6px;margin-bottom:20px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.quiz{max-width:760px;background:#fff;border:1px solid var(--stone);padding:36px}
+.qmeta{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--brass-d);margin-bottom:14px}
+.q{font-family:var(--serif);font-size:26px;margin-bottom:22px}
+.prog{height:2px;background:var(--sand);margin-bottom:26px}
+.prog i{display:block;height:100%;width:0;background:var(--brass);transition:width .35s}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:560px){.opts{grid-template-columns:1fr}}
-.opt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
-.opt:hover{border-color:var(--teal)}
-.result h3{font-size:22px;margin-bottom:8px}
-.result p{color:var(--dim);margin-bottom:16px}
-.again{background:none;border:0;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;margin-left:12px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}.quiz{padding:24px}}
+.opt{text-align:left;background:var(--ivory);border:1px solid var(--stone);padding:16px 18px;font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--brass);background:#fff}
+.result h3{font-size:28px;margin-bottom:12px}
+.result p{color:var(--dim);margin-bottom:22px}
+.again{background:none;border:0;color:var(--brass-d);font:inherit;cursor:pointer;margin-left:16px;text-decoration:underline;text-underline-offset:4px}
 
-.schemes{display:flex;flex-wrap:wrap;gap:10px}
-.schemes span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14.5px}
-.fine{font-size:13.5px;color:var(--dim);margin-top:14px}
+.schemes{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--stone)}
+.schemes span{flex:1 1 180px;padding:22px 16px;border-bottom:1px solid var(--stone);font-family:var(--serif);font-size:19px;text-align:center}
+.fine{font-size:13.5px;color:var(--dim);margin-top:16px}
 
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-@media (max-width:760px){.steps{grid-template-columns:1fr}}
-.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
-.step:before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
-.step h3{font-size:17px;margin-bottom:6px}
-.step p{font-size:14.5px;color:var(--dim)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+@media (max-width:780px){.steps{grid-template-columns:1fr;gap:28px}}
+.step .n{font-family:var(--serif);font-size:44px;color:var(--brass);line-height:1}
+.step h3{font-size:21px;margin:14px 0 8px}
+.step p{color:var(--dim);font-size:15.5px}
 
-.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;max-width:780px}
-.faq summary{font-weight:700;cursor:pointer}
-.faq p{color:var(--dim);margin-top:8px;font-size:15px}
+.faq details{border-top:1px solid var(--stone);padding:22px 0;max-width:820px}
+.faq details:last-of-type{border-bottom:1px solid var(--stone)}
+.faq summary{font-family:var(--serif);font-size:20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--brass-d);font-family:var(--sans);font-weight:300;font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"\2013"}
+.faq p{color:var(--dim);margin-top:10px;font-size:15.5px;max-width:44em}
 
-.contact{background:var(--navy);color:#fff}
-.contact .sec-h p{color:#C9DCE3}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
-form{background:#fff;color:var(--ink);border-radius:20px;padding:24px}
-label{display:block;font-size:13px;font-weight:700;color:var(--dim);margin:12px 0 6px}
-input,select,textarea{width:100%;font:inherit;font-size:15.5px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
-form .btn{margin-top:16px;width:100%;background:var(--teal);color:#fff}
-.note{font-size:12.5px;color:var(--dim);margin-top:10px}
-.sent{display:none;background:var(--mint);border-radius:12px;padding:14px;margin-top:12px;font-weight:600;color:var(--teal-d)}
-.info li{list-style:none;margin:0 0 14px;padding-left:0}
-.info{padding:0}
-.info b{display:block;color:var(--sun);font-size:12.5px;letter-spacing:1px;text-transform:uppercase}
+.contact{background:var(--ink);color:#fff}
+.contact .kicker{color:#D2B888}
+.contact .kicker:before{background:#D2B888}
+.contact .sec-h p{color:#B9C0C9}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr;gap:36px}}
+.info{list-style:none;padding:0;margin-top:8px}
+.info li{padding:18px 0;border-top:1px solid #36404D}
+.info b{display:block;font-weight:500;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:#D2B888;margin-bottom:4px}
+.contact .btn-dark{background:#D2B888;color:var(--ink)}
+.contact .btn-dark:hover{background:#fff}
+form{background:var(--ivory);color:var(--ink);padding:34px}
+label{display:block;font-size:11.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dim);margin:16px 0 8px}
+label:first-child{margin-top:0}
+input,select{width:100%;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--stone);padding:10px 2px;background:transparent;color:var(--ink);border-radius:0}
+input:focus,select:focus{outline:none;border-bottom-color:var(--brass)}
+form .btn{margin-top:26px;width:100%}
+.note{font-size:12.5px;color:var(--dim);margin-top:12px}
+.sent{display:none;border-left:2px solid var(--brass);padding:10px 14px;margin-top:14px;font-size:14.5px}
 
-footer{background:#0A1F2C;color:#9FB6C1;font-size:13.5px;padding:26px 0}
+footer{background:#151C25;color:#8E97A3;font-size:13px;padding:30px 0;letter-spacing:.2px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1FAF57;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.4);text-decoration:none}
-.fab svg{width:30px;height:30px;fill:#fff}
+footer a{color:#D2B888}
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--ink);border:1px solid var(--brass);display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);text-decoration:none}
+.fab svg{width:26px;height:26px;fill:#D2B888}
+
+@media (max-width:520px){
+  .hdr{height:64px}
+  .mono{width:34px;height:34px;font-size:15px}
+  .logo b{font-size:16px}
+  .logo small{display:none}
+  .btn-sm{padding:9px 14px;font-size:13.5px}
+  .demo{font-size:11.5px;padding:6px 12px}
+  .demo .long{display:none}
+  .hero{padding:52px 0 60px}
+  section{padding:64px 0}
+  .panel{padding:26px}
+}
 </style>
 </head>
 <body>
@@ -138,9 +164,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <header>
   <div class="wrap hdr">
-    <a class="logo" href="#top"><i>&#10010;</i><span>XYZA Medical Aid Brokers<small>Medical aid &amp; gap cover advice</small></span></a>
-    <nav><a href="#help">How I help</a><a href="#check">Quick check</a><a href="#schemes">Schemes</a><a href="#faq">FAQ</a></nav>
-    <a class="btn btn-wa btn-sm" href="#contact" data-wa>WhatsApp</a>
+    <a class="logo" href="#top"><span class="mono">X</span><span><b>XYZA Medical Aid Brokers</b><small>Medical aid &middot; Gap cover</small></span></a>
+    <nav><a href="#help">Services</a><a href="#check">Quick check</a><a href="#schemes">Schemes</a><a href="#faq">Questions</a></nav>
+    <a class="btn btn-dark btn-sm" href="#contact">Speak to me</a>
   </div>
 </header>
 
@@ -148,91 +174,91 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Independent medical aid broker &middot; Pretoria</span>
-      <h1>Paying too much for medical aid that <em>doesn&rsquo;t cover</em> what you need?</h1>
-      <p class="lede">I compare the major medical schemes for you, find the option and gap cover that fit your family and budget, and handle the admin and claims questions all year. My advice costs you nothing extra.</p>
+      <span class="kicker">Independent medical aid broker &middot; Pretoria</span>
+      <h1>Medical aid that fits your life, <em>not the other way round.</em></h1>
+      <p class="lede">I compare the major medical schemes on your behalf, find the plan and gap cover that suit your family and budget, and stay with you for every claim and question after that.</p>
       <div class="cta">
-        <a class="btn btn-wa" href="#contact" data-wa>Chat on WhatsApp</a>
+        <a class="btn btn-dark" href="#contact"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.3 17.3L2 22l4.8-1.3A11 11 0 1 0 20.5 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Chat on WhatsApp</a>
         <a class="btn btn-line" href="#check">Take the 30-second check</a>
       </div>
-      <div class="ticks"><span>All major schemes compared</span><span>Gap cover explained</span><span>Help with claims, all year</span></div>
+      <div class="assure"><span>All major schemes compared</span><span>Gap cover explained</span><span>Support all year</span></div>
     </div>
-    <div class="hero-card">
-      <h3>What you get from a broker</h3>
-      <p>One person who knows your cover, on your side.</p>
-      <div class="stat"><b>&#9878;</b><div><strong>Side-by-side comparison</strong><small>Plans and prices from the schemes, explained in plain language</small></div></div>
-      <div class="stat"><b>&#128737;</b><div><strong>Gap cover sorted</strong><small>So a hospital stay doesn&rsquo;t leave you with a shortfall</small></div></div>
-      <div class="stat"><b>&#128222;</b><div><strong>One number to call</strong><small>Claims, changes and the yearly review, handled for you</small></div></div>
-    </div>
+    <aside class="panel">
+      <h3>What you can expect</h3>
+      <p class="sub">One adviser who knows your cover, on your side.</p>
+      <div class="pt"><i>I</i><div><strong>An honest comparison</strong><small>Plans and benefits side by side, in plain language</small></div></div>
+      <div class="pt"><i>II</i><div><strong>Protection from shortfalls</strong><small>The right gap cover for specialist and hospital bills</small></div></div>
+      <div class="pt"><i>III</i><div><strong>One number to call</strong><small>Claims, changes and the yearly review, handled for you</small></div></div>
+    </aside>
   </div>
 </section>
 
 <section id="help">
   <div class="wrap">
-    <div class="sec-h"><span class="k">How I help</span><h2>Medical aid is confusing. That&rsquo;s my job.</h2><p>Whether you&rsquo;re choosing cover for the first time, paying too much, or stuck with a rejected claim, I&rsquo;ll walk you through it.</p></div>
-    <div class="cards">
-      <div class="card"><div class="ic">&#128269;</div><h3>Find the right plan</h3><p>A needs analysis of your health, family and budget, then a clear comparison of the options that fit.</p></div>
-      <div class="card"><div class="ic">&#128176;</div><h3>Stop overpaying</h3><p>A review of your current plan to check you&rsquo;re not paying for benefits you never use.</p></div>
-      <div class="card"><div class="ic">&#129657;</div><h3>Gap cover</h3><p>Cover for the difference between what specialists charge and what your scheme pays.</p></div>
-      <div class="card"><div class="ic">&#128203;</div><h3>Claims and admin</h3><p>Help with authorisations, rejected claims and changes, so you&rsquo;re not on hold for hours.</p></div>
+    <div class="sec-h"><span class="kicker">Services</span><h2>Medical aid is complicated. Choosing it shouldn&rsquo;t be.</h2><p>Whether you&rsquo;re choosing cover for the first time, paying too much, or stuck with a declined claim, I&rsquo;ll guide you through it.</p></div>
+    <div class="services">
+      <div class="svc"><span class="n">01</span><h3>The right plan</h3><p>A needs analysis of your health, family and budget, then a clear comparison of the options that fit.</p></div>
+      <div class="svc"><span class="n">02</span><h3>Pay less</h3><p>A review of your current plan, so you&rsquo;re not paying for benefits you never use.</p></div>
+      <div class="svc"><span class="n">03</span><h3>Gap cover</h3><p>Cover for the difference between what specialists charge and what your scheme pays.</p></div>
+      <div class="svc"><span class="n">04</span><h3>Claims &amp; admin</h3><p>Authorisations, declined claims and changes, taken off your hands.</p></div>
     </div>
   </div>
 </section>
 
-<section class="check" id="check">
+<section class="alt" id="check">
   <div class="wrap">
-    <div class="sec-h"><span class="k">Quick check</span><h2>What are you struggling with?</h2><p>Three quick questions, then I&rsquo;ll tell you where I can help. No personal details needed.</p></div>
+    <div class="sec-h"><span class="kicker">Quick check</span><h2>What are you struggling with?</h2><p>Three short questions, and I&rsquo;ll show you where I can help. No personal details needed.</p></div>
     <div class="quiz" id="quiz" aria-live="polite"></div>
   </div>
 </section>
 
 <section id="schemes">
   <div class="wrap">
-    <div class="sec-h"><span class="k">Schemes</span><h2>I work with the major medical schemes</h2><p>So you get a fair comparison, not one company&rsquo;s sales pitch.</p></div>
-    <div class="schemes"><span>Discovery Health</span><span>Bonitas</span><span>Momentum Health</span><span>Medshield</span><span>Bestmed</span><span>Fedhealth</span><span>and more</span></div>
+    <div class="sec-h"><span class="kicker">Schemes</span><h2>A fair comparison across the major schemes</h2><p>Not one company&rsquo;s sales pitch.</p></div>
+    <div class="schemes"><span>Discovery Health</span><span>Bonitas</span><span>Momentum Health</span><span>Medshield</span><span>Bestmed</span><span>Fedhealth</span></div>
     <p class="fine">Demo list. The final page will show only the schemes the brokerage is accredited with.</p>
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
-    <div class="sec-h"><span class="k">How it works</span><h2>Three easy steps</h2></div>
+    <div class="sec-h"><span class="kicker">How it works</span><h2>Three simple steps</h2></div>
     <div class="steps">
-      <div class="step"><h3>Tell me what you need</h3><p>A quick WhatsApp or call about your family, health needs and budget.</p></div>
-      <div class="step"><h3>Get a clear comparison</h3><p>I send you the options side by side, in plain language, with my recommendation.</p></div>
-      <div class="step"><h3>I handle the rest</h3><p>Switching, paperwork, and help with claims whenever you need it.</p></div>
+      <div class="step"><span class="n">1</span><h3>Tell me what you need</h3><p>A short WhatsApp or call about your family, health needs and budget.</p></div>
+      <div class="step"><span class="n">2</span><h3>Receive a clear comparison</h3><p>Your options side by side, in plain language, with my recommendation.</p></div>
+      <div class="step"><span class="n">3</span><h3>I take care of the rest</h3><p>The switch, the paperwork, and help with claims whenever you need it.</p></div>
     </div>
   </div>
 </section>
 
 <section class="faq" id="faq">
   <div class="wrap">
-    <div class="sec-h"><span class="k">FAQ</span><h2>Good to know</h2></div>
+    <div class="sec-h"><span class="kicker">Questions</span><h2>Good to know</h2></div>
     <details><summary>Does using a broker cost me more?</summary><p>Usually not. Brokers are paid by the scheme, within limits set by law, so your contribution is generally the same whether you use a broker or not. I&rsquo;ll always explain how I&rsquo;m paid.</p></details>
-    <details><summary>Can I change my medical aid plan any time?</summary><p>Most schemes only allow plan changes once a year, usually from January. Switching schemes has its own rules and waiting periods, so it&rsquo;s worth checking before you move.</p></details>
-    <details><summary>What is gap cover?</summary><p>Specialists often charge more than your medical aid pays. Gap cover pays the difference, up to its limits, so you&rsquo;re not left with a big bill after a hospital stay.</p></details>
-    <details><summary>Which areas do you help?</summary><p>Pretoria and surrounds in person, and anywhere in South Africa by phone, WhatsApp and email.</p></details>
+    <details><summary>Can I change my plan at any time?</summary><p>Most schemes only allow plan changes once a year, usually from January. Switching schemes has its own rules and waiting periods, so it&rsquo;s worth checking before you move.</p></details>
+    <details><summary>What is gap cover?</summary><p>Specialists often charge more than your medical aid pays. Gap cover pays the difference, up to its limits, so you&rsquo;re not left with a large bill after a hospital stay.</p></details>
+    <details><summary>Which areas do you serve?</summary><p>Pretoria and surrounds in person, and anywhere in South Africa by phone, WhatsApp and email.</p></details>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap contact-grid">
     <div>
-      <div class="sec-h"><span class="k" style="color:var(--sun)">Get in touch</span><h2>Let&rsquo;s sort out your cover</h2><p>Send a message and I&rsquo;ll get back to you the same day, Monday to Saturday.</p></div>
+      <div class="sec-h"><span class="kicker">Get in touch</span><h2>Let&rsquo;s get your cover right</h2><p>Send a message and I&rsquo;ll come back to you the same day, Monday to Saturday.</p></div>
       <ul class="info">
-        <li><b>WhatsApp / phone</b>000 000 0000 (placeholder)</li>
+        <li><b>WhatsApp &amp; phone</b>000 000 0000 (placeholder)</li>
         <li><b>Email</b>hello@xyza-example.co.za (placeholder)</li>
-        <li><b>Area</b>Pretoria and surrounds &middot; anywhere in SA online</li>
+        <li><b>Area</b>Pretoria and surrounds &middot; anywhere in South Africa online</li>
       </ul>
     </div>
     <form id="lead" novalidate>
       <label for="n">Your name</label><input id="n" autocomplete="name">
       <label for="p">Phone / WhatsApp</label><input id="p" type="tel" autocomplete="tel">
-      <label for="w">What can I help with?</label>
+      <label for="w">How can I help?</label>
       <select id="w"><option>Choosing a medical aid</option><option>Lowering what I pay</option><option>Gap cover</option><option>A claim or admin problem</option><option>Something else</option></select>
-      <button class="btn" type="submit">Send message</button>
+      <button class="btn btn-dark" type="submit">Send message</button>
       <p class="note">Demo form: nothing is sent. On the live site this goes straight to the broker&rsquo;s inbox and WhatsApp.</p>
-      <div class="sent" id="sent">Thanks! On the live site, the broker would get this right away.</div>
+      <div class="sent" id="sent">Thank you. On the live site, the broker would receive this immediately.</div>
     </form>
   </div>
 </section>
@@ -245,37 +271,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </footer>
 
-<a class="fab" href="#contact" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.3 17.3L2 22l4.8-1.3A11 11 0 1 0 20.5 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<a class="fab" href="#contact" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.3 17.3L2 22l4.8-1.3A11 11 0 1 0 20.5 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
 <script>
 /* Quick check: three questions, then a suggested next step.
    Demo only: on the live site the answers can go with the WhatsApp message. */
 (function(){
   var Q = [
-    {q:'Who needs cover?', a:['Just me','Me and a partner','My family with kids','A small team or staff']},
-    {q:'What worries you most?', a:['The monthly cost','Specialist and hospital bills','Chronic medication','Claims being rejected']},
-    {q:'Where are you now?', a:['No medical aid yet','On a plan, not sure it fits','Changing jobs or schemes','Happy, just checking']}
+    {q:'Who needs cover?', a:['Just me','Me and a partner','My family, with children','A small team or staff']},
+    {q:'What concerns you most?', a:['The monthly cost','Specialist and hospital bills','Chronic medication','Claims being declined']},
+    {q:'Where are you now?', a:['No medical aid yet','On a plan, unsure it fits','Changing jobs or schemes','Happy, just checking']}
   ];
   var ADVICE = {
-    'The monthly cost':'A plan review could show cheaper options with the cover you actually use.',
-    'Specialist and hospital bills':'Gap cover, plus the right hospital plan, can protect you from big shortfalls.',
-    'Chronic medication':'Chronic benefits differ a lot between plans. A comparison here can save a lot over a year.',
-    'Claims being rejected':'Rejected claims can often be fixed with the right codes and authorisations. I can take that on for you.'
+    'The monthly cost':'A plan review could show more affordable options with the cover you actually use.',
+    'Specialist and hospital bills':'The right hospital plan, with gap cover, can protect you from large shortfalls.',
+    'Chronic medication':'Chronic benefits differ widely between plans. A comparison here can make a real difference over a year.',
+    'Claims being declined':'Declined claims can often be resolved with the right codes and authorisations. I can take that on for you.'
   };
   var box = document.getElementById('quiz'), picks = [], i = 0;
   function draw(){
     if(i < Q.length){
-      box.innerHTML = '<div class="prog"><i style="width:' + (i/Q.length*100) + '%"></i></div>' +
-        '<div class="q">' + (i+1) + '. ' + Q[i].q + '</div><div class="opts">' +
+      box.innerHTML = '<div class="qmeta"><span>Question ' + (i+1) + ' of ' + Q.length + '</span><span>30 seconds</span></div>' +
+        '<div class="prog"><i style="width:' + (i/Q.length*100) + '%"></i></div>' +
+        '<div class="q">' + Q[i].q + '</div><div class="opts">' +
         Q[i].a.map(function(a){ return '<button class="opt" type="button">' + a + '</button>'; }).join('') + '</div>';
       box.querySelectorAll('.opt').forEach(function(b){
         b.addEventListener('click', function(){ picks.push(b.textContent); i++; draw(); });
       });
     } else {
-      var tip = ADVICE[picks[1]] || 'A quick chat will show where you can save or be better covered.';
-      box.innerHTML = '<div class="prog"><i style="width:100%"></i></div><div class="result"><h3>Here&rsquo;s where I can help</h3>' +
-        '<p>' + tip + ' You said: ' + picks.join(' &middot; ') + '.</p>' +
-        '<a class="btn btn-wa" href="#contact" data-wa>Send this to me on WhatsApp</a>' +
+      var tip = ADVICE[picks[1]] || 'A short conversation will show where you can save or be better covered.';
+      box.innerHTML = '<div class="qmeta"><span>Your result</span><span></span></div><div class="prog"><i style="width:100%"></i></div>' +
+        '<div class="result"><h3>Here&rsquo;s where I can help</h3>' +
+        '<p>' + tip + ' You told me: ' + picks.join(' &middot; ') + '.</p>' +
+        '<a class="btn btn-dark" href="#contact">Send this to me on WhatsApp</a>' +
         '<button class="again" type="button">Start again</button></div>';
       box.querySelector('.again').addEventListener('click', function(){ picks = []; i = 0; draw(); });
     }
