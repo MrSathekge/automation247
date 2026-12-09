@@ -94,7 +94,7 @@ section{padding:92px 0}
 .prog i{display:block;height:100%;width:0;background:var(--brass);transition:width .35s}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:560px){.opts{grid-template-columns:1fr}.quiz{padding:24px}}
-.opt{text-align:left;background:var(--ivory);border:1px solid var(--stone);padding:16px 18px;font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.opt{display:block;text-decoration:none;text-align:left;background:var(--ivory);border:1px solid var(--stone);padding:16px 18px;font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
 .opt:hover{border-color:var(--brass);background:#fff}
 .result h3{font-size:28px;margin-bottom:12px}
 .result p{color:var(--dim);margin-bottom:22px}
@@ -216,7 +216,7 @@ footer a{color:#E6A98C}
 <section class="alt" id="check">
   <div class="wrap">
     <div class="sec-h"><span class="kicker">Quick check</span><h2>What are you struggling with?</h2><p>Three short questions, and I&rsquo;ll show you where I can help. No personal details needed.</p></div>
-    <div class="quiz" id="quiz" aria-live="polite"></div>
+    <div class="quiz" id="quiz" aria-live="polite"><div class="qmeta"><span>Question 1 of 3</span><span>30 seconds</span></div><div class="prog"><i style="width:0%"></i></div><div class="q">Who needs cover?</div><div class="opts"><a class="opt" href="#contact">Just me</a><a class="opt" href="#contact">Me and a partner</a><a class="opt" href="#contact">My family, with children</a><a class="opt" href="#contact">A small team or staff</a></div></div>
   </div>
 </section>
 
