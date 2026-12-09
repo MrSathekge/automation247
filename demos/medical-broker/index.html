@@ -103,6 +103,14 @@ section{padding:92px 0}
 .schemes{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--stone)}
 .schemes span{flex:1 1 180px;padding:22px 16px;border-bottom:1px solid var(--stone);font-family:var(--serif);font-size:19px;text-align:center}
 .fine{font-size:13.5px;color:var(--dim);margin-top:16px}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--stone);border-left:1px solid var(--stone)}
+@media (max-width:900px){.logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:480px){.logos{grid-template-columns:repeat(2,1fr)}}
+.logos figure{margin:0;border-right:1px solid var(--stone);border-bottom:1px solid var(--stone);background:#fff;padding:26px 18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;min-height:150px}
+.logos img{max-width:100%;max-height:54px;object-fit:contain;filter:grayscale(1) contrast(1.05);opacity:.72;transition:filter .3s,opacity .3s}
+.logos figure:hover img{filter:none;opacity:1}
+.logos figcaption{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+.logos .more span{font-family:var(--serif);font-size:40px;color:var(--brass);line-height:54px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 @media (max-width:780px){.steps{grid-template-columns:1fr;gap:28px}}
@@ -215,8 +223,15 @@ footer a{color:#D2B888}
 <section id="schemes">
   <div class="wrap">
     <div class="sec-h"><span class="kicker">Schemes</span><h2>A fair comparison across the major schemes</h2><p>Not one company&rsquo;s sales pitch.</p></div>
-    <div class="schemes"><span>Discovery Health</span><span>Bonitas</span><span>Momentum Health</span><span>Medshield</span><span>Bestmed</span><span>Fedhealth</span></div>
-    <p class="fine">Demo list. The final page will show only the schemes the brokerage is accredited with.</p>
+    <div class="logos">
+      <figure><img src="logos/discovery.png" alt="Discovery Health Medical Scheme" loading="lazy"><figcaption>Discovery Health</figcaption></figure>
+      <figure><img src="logos/bonitas.png" alt="Bonitas Medical Fund" loading="lazy"><figcaption>Bonitas</figcaption></figure>
+      <figure><img src="logos/momentum.png" alt="Momentum Medical Scheme" loading="lazy"><figcaption>Momentum</figcaption></figure>
+      <figure><img src="logos/medshield.png" alt="Medshield Medical Scheme" loading="lazy"><figcaption>Medshield</figcaption></figure>
+      <figure><img src="logos/bestmed.svg" alt="Bestmed Medical Scheme" loading="lazy"><figcaption>Bestmed</figcaption></figure>
+      <figure class="more"><span>+</span><figcaption>and more</figcaption></figure>
+    </div>
+    <p class="fine">Demo only. Logos are the trademarks of their owners. The final page will show only the schemes the brokerage is accredited with, using their approved logo files.</p>
   </div>
 </section>
 
