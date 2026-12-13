@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>XYZA Coach · concept template</title>
+<meta name="theme-color" content="#f3f0e8">
+<style>
+:root{
+  --bg:#f3f0e8; --ink:#141414; --lime:#c8ff3d; --coral:#ff6b4a; --sky:#7cc4ff; --lilac:#c9b5ff; --muted:#6b6862;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.huge{font-weight:900;letter-spacing:-.045em;line-height:.9}
+.kicker{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.ph::after{content:"sample";font-size:.6em;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-left:.45em;padding:.12em .45em;border-radius:99px;border:1px dashed currentColor;opacity:.6;vertical-align:.15em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+
+.bar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(243,240,232,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{font-weight:900;font-size:1.1rem;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--coral);animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.4)}}
+.bar .btn{padding:10px 16px;font-size:.82rem}
+
+/* hero */
+.hero{padding:28px 0 40px}
+.me{position:relative;width:min(78vw,360px);aspect-ratio:1;margin:0 auto 26px}
+.blob{position:absolute;inset:0;background:linear-gradient(140deg,var(--lime),var(--sky) 60%,var(--lilac));border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:morph 9s ease-in-out infinite alternate}
+@keyframes morph{50%{border-radius:58% 42% 36% 64% / 55% 38% 62% 45%;transform:rotate(8deg)}100%{border-radius:37% 63% 52% 48% / 62% 56% 44% 38%;transform:rotate(-6deg)}}
+.me .face{position:absolute;inset:12%;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;text-align:center}
+.me .face b{font-size:clamp(3.4rem,16vw,6rem);font-weight:900;letter-spacing:-.06em;line-height:1}
+.me .face small{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#bbb;margin-top:6px}
+.sticker{position:absolute;padding:8px 12px;border-radius:99px;background:#fff;font-weight:800;font-size:.8rem;box-shadow:0 10px 24px -8px rgba(0,0,0,.25);animation:float 4s ease-in-out infinite}
+.sticker.a{top:6%;right:-4%;transform:rotate(6deg)}
+.sticker.b{bottom:8%;left:-6%;background:var(--coral);color:#fff;animation-delay:1.3s;transform:rotate(-5deg)}
+@keyframes float{50%{translate:0 -10px}}
+.hero h1{font-size:clamp(3rem,14vw,7.4rem)}
+.rot{display:block;color:var(--coral);min-height:1.8em}
+.rot .cur{display:inline-block;width:.08em;height:.8em;background:var(--ink);vertical-align:-.05em;margin-left:.04em;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{font-size:1.08rem;line-height:1.55;color:var(--muted);max-width:34ch;margin:16px 0 22px}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px}
+.links{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.links button{padding:10px 14px;border-radius:12px;background:#fff;font-weight:700;font-size:.84rem;border:1.5px solid var(--ink)}
+
+/* ticker */
+.tick{background:var(--ink);color:var(--lime);overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-2deg);margin:20px -10px}
+.tick div{display:inline-block;animation:tk 18s linear infinite;font-weight:900;font-size:1.5rem;letter-spacing:-.02em}
+.tick span{margin:0 18px}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* deck */
+section{padding:64px 0}
+.h2{font-size:clamp(2.4rem,10vw,4.6rem)}
+.deckwrap{display:grid;gap:26px;margin-top:26px;align-items:center}
+.deck{position:relative;height:440px;max-width:360px;width:100%;margin:0 auto;touch-action:pan-y}
+.cardx{position:absolute;inset:0;border-radius:30px;padding:26px;display:flex;flex-direction:column;color:var(--ink);cursor:grab;user-select:none;
+  box-shadow:0 30px 50px -30px rgba(0,0,0,.5);transition:transform .55s var(--ease),opacity .4s;will-change:transform}
+.cardx.drag{transition:none;cursor:grabbing}
+.cardx .n{font-weight:900;font-size:.85rem;letter-spacing:.1em}
+.cardx h3{font-weight:900;letter-spacing:-.04em;font-size:2.5rem;line-height:.95;margin:auto 0 12px}
+.cardx p{font-size:.95rem;line-height:1.5;opacity:.85}
+.cardx ul{list-style:none;margin:14px 0 18px;font-size:.88rem;font-weight:600}
+.cardx li{padding:5px 0;border-top:1.5px solid rgba(0,0,0,.12)}
+.cardx .foot{display:flex;justify-content:space-between;align-items:center}
+.cardx .price{font-weight:900;font-size:1.3rem}
+.cardx .go{padding:11px 16px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;font-size:.84rem}
+.deckctl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:16px}
+.deckctl button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);font-size:1.3rem;font-weight:900}
+.deckctl span{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+
+/* week */
+.week{background:var(--ink);color:#fff;border-radius:34px;padding:28px 18px}
+.week .h2{color:#fff}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 16px}
+.days button{padding:12px 0;border-radius:14px;background:rgba(255,255,255,.08);font-weight:800;font-size:.8rem;position:relative}
+.days button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.days button::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--c,transparent)}
+.dayinfo{min-height:140px;padding:20px;border-radius:22px;background:rgba(255,255,255,.06)}
+.dayinfo b{display:block;font-size:1.6rem;font-weight:900;letter-spacing:-.03em;margin-bottom:6px}
+.dayinfo p{opacity:.75;line-height:1.55}
+.dayinfo.anim{animation:in .4s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateX(14px)}}
+
+.free{text-align:center;padding:70px 0}
+.free h2{font-size:clamp(2.6rem,12vw,6rem)}
+.free p{color:var(--muted);max-width:36ch;margin:14px auto 22px;line-height:1.55}
+.free .btn{font-size:1.05rem;padding:18px 28px}
+.honest{margin-top:22px;font-size:.8rem;color:var(--muted)}
+footer{padding:20px 0 100px;text-align:center;color:var(--muted);font-size:.78rem}
+
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;transform:translateY(140%);transition:transform .5s var(--ease)}
+.dock.on{transform:none}
+.dock .btn{width:100%;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+
+.pm{position:fixed;inset:0;z-index:90;display:grid;place-items:end center;background:rgba(20,20,20,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.pm.on{opacity:1;pointer-events:auto}
+.pm-card{width:min(440px,100%);background:#fff;border-radius:26px 26px 0 0;padding:26px 22px 30px;transform:translateY(40px);transition:transform .45s var(--ease)}
+.pm.on .pm-card{transform:none}
+.pm-card h3{font-weight:900;letter-spacing:-.03em;font-size:1.7rem;margin:6px 0 8px}
+.pm-card p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.pm-card pre{white-space:pre-wrap;font-family:var(--sans);font-size:.88rem;background:#e7f7ec;border-radius:16px 16px 16px 4px;padding:14px;margin:14px 0;color:#0f3d24;line-height:1.45}
+.pm-card .btn{width:100%}
+.pm-card .fine{font-size:.72rem;text-align:center;margin-top:12px;color:var(--muted)}
+
+@media (min-width:760px){
+  .bar{padding:16px 40px}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .me{order:2;margin:0}
+  .hero{padding:70px 0}
+  .deckwrap{grid-template-columns:1fr 1fr}
+  .week{padding:48px}
+  .dock{left:auto;right:24px;bottom:24px;width:300px}
+  .pm{place-items:center}.pm-card{border-radius:26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top"><i></i>XYZA Coach</a>
+  <a class="btn" href="#free">Free chat</a>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:28px">
+  <div class="wrap">
+    <div class="me" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="face"><div><b>XC</b><small>Your photo here</small></div></div>
+      <span class="sticker a">👋 Hi, I'm [Name]</span>
+      <span class="sticker b">Coach · [City]</span>
+    </div>
+    <div>
+      <p class="kicker">Personal coaching · in person &amp; online</p>
+      <h1 class="huge">I help you<span class="rot" id="rot"><span id="rw"></span><i class="cur"></i></span></h1>
+      <p>No guilt, no crash diets. A plan built around your real week, and someone in your corner when it gets hard.</p>
+      <div class="row">
+        <a class="btn lime" href="#free">Book a free 15-min chat</a>
+        <a class="btn" href="#work">Ways to work with me</a>
+      </div>
+      <div class="links">
+        <button data-link="Instagram">Instagram</button><button data-link="TikTok">TikTok</button><button data-link="YouTube">YouTube</button><button data-link="Newsletter">Newsletter</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div>
+  <span>Move more</span>✦<span>Sleep better</span>✦<span>Eat like an adult</span>✦<span>Lift heavy things</span>✦<span>Show up anyway</span>✦
+  <span>Move more</span>✦<span>Sleep better</span>✦<span>Eat like an adult</span>✦<span>Lift heavy things</span>✦<span>Show up anyway</span>✦
+</div></div>
+
+<section id="work">
+  <div class="wrap deckwrap">
+    <div>
+      <p class="kicker" style="color:var(--coral)">Ways to work with me</p>
+      <h2 class="huge h2">Pick the one that fits your life.</h2>
+      <p style="color:var(--muted);margin-top:14px;line-height:1.6;max-width:38ch">Drag the cards to browse, then tap the one that fits. Not sure? Start with the free chat at the back of the deck.</p>
+    </div>
+    <div>
+      <div class="deck" id="deck" aria-roledescription="carousel"></div>
+      <div class="deckctl"><button id="dPrev" aria-label="Previous">←</button><span>drag to browse</span><button id="dNext" aria-label="Next">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="week">
+      <p class="kicker" style="color:var(--lime)">What a week looks like</p>
+      <h2 class="huge h2">Tap a day.</h2>
+      <div class="days" id="days"></div>
+      <div class="dayinfo" id="dayinfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="free" id="free">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--coral)">No pressure. No sales pitch.</p>
+    <h2 class="huge">Let's talk for 15 minutes.</h2>
+    <p>Tell me where you are and where you want to be. If I'm not the right fit, I'll tell you who is.</p>
+    <button class="btn lime" id="bookFree">Book my free chat →</button>
+    <p class="honest">Client stories go here once you have them, with their permission. We never make them up.</p>
+  </div>
+</section>
+</main>
+
+<footer>XYZA Coach is an example personal brand. Concept template by <a href="https://automation247.co.za" target="_blank" rel="noopener">Automation247</a>.</footer>
+
+<div class="dock" id="dock"><button class="btn lime" data-wa="Hi! I saw your site and I'd love a free 15-minute chat.">💬 Chat on WhatsApp</button></div>
+
+<div class="pm" id="pm" aria-hidden="true">
+  <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmT">
+    <p class="kicker" style="color:var(--muted)">Concept preview</p>
+    <h3 id="pmT"></h3>
+    <p id="pmB"></p>
+    <pre id="pmM"></pre>
+    <button class="btn" id="pmX">Got it</button>
+    <p class="fine">No real number or account is used in this template.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pm = document.getElementById('pm'), pmT = document.getElementById('pmT'), pmB = document.getElementById('pmB'), pmM = document.getElementById('pmM'), pmX = document.getElementById('pmX'), last;
+  function pop(t, b, m){ last = document.activeElement; pmT.textContent = t; pmB.textContent = b; pmM.textContent = m || ''; pmM.style.display = m ? '' : 'none'; pm.classList.add('on'); pm.setAttribute('aria-hidden','false'); pmX.focus(); }
+  function unpop(){ pm.classList.remove('on'); pm.setAttribute('aria-hidden','true'); if (last) last.focus(); }
+  pmX.onclick = unpop; pm.onclick = function(e){ if (e.target === pm) unpop(); };
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') unpop(); });
+  function wa(msg){ pop('This opens WhatsApp', 'On your live site, this opens a chat with your number, message already typed:', msg); }
+  document.querySelectorAll('[data-wa]').forEach(function(b){ b.onclick = function(){ wa(b.dataset.wa); }; });
+  document.querySelectorAll('[data-link]').forEach(function(b){ b.onclick = function(){ pop('Your ' + b.dataset.link + ' goes here', 'On your live site this opens your ' + b.dataset.link + '. Your website becomes the one link in every bio, and it can show your latest posts too.'); }; });
+  document.getElementById('bookFree').onclick = function(){ pop('Your calendar opens here', 'On your live site, people pick a free slot from your real calendar (Calendly, Google Calendar or similar) and get a reminder automatically. No back-and-forth messages.'); };
+
+  /* typing headline */
+  var words = ['move more.','sleep better.','feel strong.','show up for you.'], rw = document.getElementById('rw'), wi = 0, ci = 0, del = false;
+  if (reduce){ rw.textContent = words[0]; } else (function type(){
+    var w = words[wi]; rw.textContent = w.slice(0, ci);
+    if (!del && ci < w.length){ ci++; setTimeout(type, 70); }
+    else if (!del){ del = true; setTimeout(type, 1500); }
+    else if (ci > 0){ ci--; setTimeout(type, 35); }
+    else { del = false; wi = (wi + 1) % words.length; setTimeout(type, 250); }
+  })();
+
+  /* card deck */
+  var offers = [
+    {c:'#c8ff3d', n:'01 · Most popular', t:'8-week kickstart', d:'Two sessions a week, a plan for the other five days, and weekly check-ins.', l:['16 coached sessions','Simple food guide','WhatsApp check-ins'], p:'R2 400', m:'the 8-week kickstart'},
+    {c:'#ff6b4a', n:'02 · One on one', t:'Personal coaching', d:'Fully built around you, your goals and your schedule.', l:['Monthly plan','Weekly sessions','Progress tracking'], p:'R1 800/mo', m:'personal coaching'},
+    {c:'#7cc4ff', n:'03 · Anywhere', t:'Online plan', d:'Your programme in an app, with video demos and a monthly call.', l:['Train anywhere','Video demos','Monthly call'], p:'R650/mo', m:'the online plan'},
+    {c:'#c9b5ff', n:'04 · Small group', t:'Saturday crew', d:'Outdoor group sessions. Bring a friend, leave with ten.', l:['Max 10 people','[Park name]','Pay as you go'], p:'R120', m:'the Saturday group'},
+    {c:'#ffffff', n:'05 · Start here', t:'Free 15-min chat', d:'Not sure which fits? Let\'s talk it through first.', l:['No obligation','Video or phone','Pick your time'], p:'Free', m:'a free chat'}
+  ];
+  var deck = document.getElementById('deck'), order = offers.map(function(_, i){ return i; });
+  deck.innerHTML = offers.map(function(o, i){
+    return '<article class="cardx" data-i="' + i + '" style="background:' + o.c + '"><span class="n">' + o.n + '</span><h3>' + o.t + '</h3><p>' + o.d + '</p><ul>' + o.l.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul><div class="foot"><span class="price' + (o.p === 'Free' ? '' : ' ph') + '">' + o.p + '</span><button class="go" data-m="' + o.m + '">I\'m in →</button></div></article>';
+  }).join('');
+  var cards = [].slice.call(deck.children);
+  function layout(){
+    order.forEach(function(ci, pos){
+      var c = cards[ci];
+      c.style.zIndex = 10 - pos;
+      c.style.transform = pos === 0 ? '' : 'translateY(' + (pos * 14) + 'px) scale(' + (1 - pos * .05) + ') rotate(' + (pos % 2 ? 3 : -3) * pos + 'deg)';
+      c.style.opacity = pos > 3 ? 0 : 1;
+    });
+  }
+  function next(){ order.push(order.shift()); layout(); }
+  function prev(){ order.unshift(order.pop()); layout(); }
+  layout();
+  dNext.onclick = next; dPrev.onclick = prev;
+  deck.addEventListener('click', function(e){ var g = e.target.closest('.go'); if (g) wa('Hi! I\'m interested in ' + g.dataset.m + '. Can you tell me more?'); });
+  var sx = null, dx = 0, top;
+  deck.addEventListener('pointerdown', function(e){ if (e.target.closest('.go')) return; top = cards[order[0]]; sx = e.clientX; dx = 0; top.classList.add('drag'); deck.setPointerCapture(e.pointerId); });
+  deck.addEventListener('pointermove', function(e){ if (sx === null) return; dx = e.clientX - sx; top.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 14 + 'deg)'; });
+  function end(){
+    if (sx === null) return; sx = null; top.classList.remove('drag');
+    if (Math.abs(dx) > 70){
+      top.style.transform = 'translateX(' + (dx > 0 ? 520 : -520) + 'px) rotate(' + (dx > 0 ? 30 : -30) + 'deg)'; top.style.opacity = 0;
+      setTimeout(next, 260);
+    } else layout();
+  }
+  deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
+  // first-visit wiggle so people know it moves
+  if (!reduce){ var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ io.disconnect(); var c = cards[order[0]]; c.style.transform = 'translateX(-40px) rotate(-4deg)'; setTimeout(function(){ c.style.transform = 'translateX(30px) rotate(3deg)'; }, 350); setTimeout(layout, 700); } }, {threshold:.6}); io.observe(deck); }
+
+  /* week */
+  var W = [
+    ['Mon','#c8ff3d','Strength session','45 minutes together. We lift, we laugh, you leave proud.'],
+    ['Tue','#7cc4ff','Walk + check-in','A 30-minute walk on your own, then a quick voice note to me.'],
+    ['Wed','#ff6b4a','Strength session','Same plan as Monday, a little heavier. That\'s how it works.'],
+    ['Thu','#c9b5ff','Rest + stretch','10 minutes of mobility from your app. Then rest. Properly.'],
+    ['Fri','#c8ff3d','Conditioning','Short, sweaty, done before your coffee gets cold.'],
+    ['Sat','#ff6b4a','Saturday crew','Optional group session in the park. Bring a friend.'],
+    ['Sun','#7cc4ff','Plan the week','A 5-minute plan for meals and sessions. I\'ll send a template.']
+  ];
+  var days = document.getElementById('days'), info = document.getElementById('dayinfo');
+  days.innerHTML = W.map(function(w, i){ return '<button aria-pressed="false" style="--c:' + w[1] + '" data-i="' + i + '">' + w[0] + '</button>'; }).join('');
+  function showDay(i){
+    [].forEach.call(days.children, function(b, j){ b.setAttribute('aria-pressed', j === i); });
+    info.classList.remove('anim'); void info.offsetWidth; info.classList.add('anim');
+    info.innerHTML = '<span class="kicker" style="color:' + W[i][1] + '">' + ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i] + '</span><b>' + W[i][2] + '</b><p>' + W[i][3] + '</p>';
+  }
+  days.onclick = function(e){ var b = e.target.closest('button'); if (b) showDay(+b.dataset.i); };
+  showDay(0);
+
+  var dock = document.getElementById('dock');
+  addEventListener('scroll', function(){ dock.classList.toggle('on', scrollY > innerHeight * .7); }, {passive:true});
+})();
+</script>
+</body>
+</html>

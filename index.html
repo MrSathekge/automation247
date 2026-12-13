@@ -1175,6 +1175,72 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
 
   </section>
 
+  <section class="wrap it-section" id="it-examples">
+    <style>
+      #it-examples .ex-sub{max-width:60ch;margin-top:12px;color:var(--it-dim)}
+      #it-examples .ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+      @media (max-width:1000px){#it-examples .ex-grid{grid-template-columns:repeat(2,1fr)}}
+      #it-examples .ex-swipe{display:none}
+      @media (max-width:640px){
+        #it-examples .ex-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:22px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+        #it-examples .ex-grid::-webkit-scrollbar{display:none}
+        #it-examples .ex-card{flex:0 0 82%;scroll-snap-align:start;scroll-margin-left:20px}
+        #it-examples .ex-card:hover{transform:none}
+        #it-examples .ex-swipe{display:block;margin-top:14px;font-family:var(--it-mono);font-size:12px;letter-spacing:.6px;color:var(--it-faint)}
+      }
+      #it-examples .ex-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--it-panel);border:1px solid var(--it-line);border-radius:10px;overflow:hidden;transition:border-color .2s,transform .2s}
+      #it-examples .ex-card:hover{border-color:var(--it-accent);transform:translateY(-2px)}
+      #it-examples .ex-shot{aspect-ratio:16/10;background:var(--it-sunk);overflow:hidden}
+      #it-examples .ex-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+      #it-examples .ex-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+      #it-examples .ex-ind{font-family:var(--it-mono);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--it-accent)}
+      #it-examples .ex-body h3{font-size:17px;font-weight:600;margin:0}
+      #it-examples .ex-body p{font-size:14px;line-height:1.5;color:var(--it-dim);margin:0}
+      #it-examples .ex-go{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:600;color:var(--it-accent)}
+      #it-examples .ex-note{margin-top:16px;font-size:13px;color:var(--it-faint)}
+    </style>
+    <span class="it-eyebrow">// see it for your business</span>
+    <h2>What we can build for you</h2>
+    <p class="ex-sub">Working examples for different kinds of business. Tap one and try it on your phone: book a slot, build an order, get a quote.</p>
+
+    <div class="ex-grid">
+      <a class="ex-card" href="examples/salon/" target="_blank" rel="noopener">
+        <div class="ex-shot"><img src="examples/thumbs/salon.jpg" alt="Salon website example" loading="lazy" width="640" height="400"></div>
+        <div class="ex-body"><span class="ex-ind">Salons &amp; beauty</span><h3>Book without a phone call</h3><p>Pick a service, day and time. Tap a shade and the whole site changes colour.</p><span class="ex-go">Try it &rarr;</span></div>
+      </a>
+      <a class="ex-card" href="examples/restaurant/" target="_blank" rel="noopener">
+        <div class="ex-shot"><img src="examples/thumbs/restaurant.jpg" alt="Restaurant website example" loading="lazy" width="640" height="400"></div>
+        <div class="ex-body"><span class="ex-ind">Restaurants &amp; caf&eacute;s</span><h3>A menu people want to visit</h3><p>Scroll course by course, then reserve a table.</p><span class="ex-go">Try it &rarr;</span></div>
+      </a>
+      <a class="ex-card" href="examples/online-shop/" target="_blank" rel="noopener">
+        <div class="ex-shot"><img src="examples/thumbs/online-shop.jpg" alt="Online shop example" loading="lazy" width="640" height="400"></div>
+        <div class="ex-body"><span class="ex-ind">Online shops</span><h3>Sell online, get paid</h3><p>Add to bag and check out, or send the order straight to WhatsApp.</p><span class="ex-go">Try it &rarr;</span></div>
+      </a>
+      <a class="ex-card" href="examples/trades/" target="_blank" rel="noopener">
+        <div class="ex-shot"><img src="examples/thumbs/trades.jpg" alt="Trades website example" loading="lazy" width="640" height="400"></div>
+        <div class="ex-body"><span class="ex-ind">Plumbers, electricians &amp; trades</span><h3>Fewer wasted call-outs</h3><p>Customers send the problem, a photo and how urgent it is.</p><span class="ex-go">Try it &rarr;</span></div>
+      </a>
+      <a class="ex-card" href="examples/guest-house/" target="_blank" rel="noopener">
+        <div class="ex-shot"><img src="examples/thumbs/guest-house.jpg" alt="Guest house website example" loading="lazy" width="640" height="400"></div>
+        <div class="ex-body"><span class="ex-ind">Guest houses &amp; stays</span><h3>Sell the feeling, then the dates</h3><p>Scroll from sunrise to starlight, then pick your dates.</p><span class="ex-go">Try it &rarr;</span></div>
+      </a>
+      <a class="ex-card" href="examples/shuttle/" target="_blank" rel="noopener">
+        <div class="ex-shot"><img src="examples/thumbs/shuttle.jpg" alt="Shuttle service website example" loading="lazy" width="640" height="400"></div>
+        <div class="ex-body"><span class="ex-ind">Shuttles &amp; transport</span><h3>&ldquo;Will we all fit?&rdquo; answered</h3><p>Add passengers and bags, and the right vehicle fills up.</p><span class="ex-go">Try it &rarr;</span></div>
+      </a>
+      <a class="ex-card" href="examples/medical-aid-broker/" target="_blank" rel="noopener">
+        <div class="ex-shot"><img src="examples/thumbs/medical-aid-broker.jpg" alt="Medical aid broker website example" loading="lazy" width="640" height="400"></div>
+        <div class="ex-body"><span class="ex-ind">Advisers &amp; brokers</span><h3>Trust first, then a quick check</h3><p>Three short questions show visitors where you can help.</p><span class="ex-go">Try it &rarr;</span></div>
+      </a>
+      <a class="ex-card" href="examples/personal-brand/" target="_blank" rel="noopener">
+        <div class="ex-shot"><img src="examples/thumbs/personal-brand.jpg" alt="Personal brand website example" loading="lazy" width="640" height="400"></div>
+        <div class="ex-body"><span class="ex-ind">Side hustles &amp; personal brands</span><h3>The link in your bio that books</h3><p>For coaches, bakers, tutors and creators. Swipe through the offers.</p><span class="ex-go">Try it &rarr;</span></div>
+      </a>
+    </div>
+    <p class="ex-swipe" aria-hidden="true">&larr; swipe to see all 8 &rarr;</p>
+    <p class="ex-note">These are examples with made-up business names and sample prices. Yours is built around your business, your photos and your customers.</p>
+  </section>
+
   <section class="wrap it-section" id="it-tracker">
     <span class="it-eyebrow">// see the month before it ends</span>
     <h2>Know how the month will end &mdash; while you can still change it</h2>
@@ -2532,7 +2598,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
   var SECTION_OF = {
     'it-work': 'services', 'webquote': 'services', 'it-referral': 'services',
     'it-pricing': 'services', 'it-petal': 'services', 'it-refsec': 'services',
-    'it-rates': 'services', 'refLink': 'services'
+    'it-rates': 'services', 'refLink': 'services', 'it-examples': 'services'
   };
   var TITLES = {
     services: 'Web Design & Business Automation, South Africa | Automation247',

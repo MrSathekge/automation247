@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>XYZA Bistro · concept template</title>
+<meta name="theme-color" content="#16120f">
+<style>
+:root{
+  --bg:#16120f; --cream:#f4ead8; --gold:#d8b26a; --dim:rgba(244,234,216,.6);
+  --serif:"Didot","Bodoni MT","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity}
+body{font-family:var(--sans);background:var(--bg);color:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color 1.1s var(--ease)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+.kicker{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.ph::after{content:"sample";font-family:var(--sans);font-size:.58em;letter-spacing:.1em;text-transform:uppercase;margin-left:.5em;padding:.12em .45em;border-radius:99px;border:1px dashed currentColor;opacity:.55;vertical-align:.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:99px;background:var(--cream);color:#16120f;font-weight:600;font-size:.9rem;text-decoration:none;letter-spacing:.02em;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(244,234,216,.4)}
+
+.bar{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px}
+.logo{font-family:var(--serif);font-size:1.3rem;letter-spacing:.12em;text-decoration:none}
+.logo small{font-family:var(--sans);font-size:.55rem;letter-spacing:.3em;display:block;opacity:.6}
+.bar .btn{padding:10px 16px;font-size:.8rem}
+.bar{transition:background .4s}
+.bar.solid{background:rgba(22,18,15,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* opening */
+.open{min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 20px 40px;scroll-snap-align:start;position:relative;overflow:hidden}
+.open::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(216,178,106,.16),transparent 45%)}
+.open h1{position:relative;font-size:clamp(3.2rem,15vw,8rem);line-height:.92;letter-spacing:-.02em}
+.open h1 i{color:var(--gold)}
+.open p{position:relative;max-width:34ch;margin:18px auto 26px;color:var(--dim);line-height:1.6}
+.open .row{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.down{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.down::after{content:"";display:block;width:1px;height:38px;background:currentColor;margin:10px auto 0;animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* the courses */
+.course{min-height:100svh;scroll-snap-align:start;display:grid;align-content:center;justify-items:center;text-align:center;padding:80px 20px 60px;position:relative;overflow:hidden}
+.num{position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);font-family:var(--serif);font-size:min(78vw,640px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(244,234,216,.08);pointer-events:none;user-select:none}
+.plate{position:relative;width:min(68vw,400px);aspect-ratio:1;touch-action:pan-y;cursor:grab;transform:rotate(-120deg) scale(.6);opacity:0;transition:transform 1.4s var(--ease),opacity .8s}
+.course.in .plate{transform:rotate(var(--spin,0deg)) scale(1);opacity:1}
+.plate.dragging{transition:none}
+.plate svg{width:100%;height:100%;display:block;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55))}
+.steam{position:absolute;left:50%;top:-8%;width:60px;height:90px;transform:translateX(-50%);pointer-events:none}
+.steam i{position:absolute;bottom:0;width:6px;height:60px;border-radius:6px;background:linear-gradient(transparent,rgba(255,255,255,.35),transparent);filter:blur(3px);animation:steam 3s ease-in infinite}
+.steam i:nth-child(1){left:10px}.steam i:nth-child(2){left:28px;animation-delay:1s}.steam i:nth-child(3){left:46px;animation-delay:2s}
+@keyframes steam{0%{transform:translateY(20px) scaleY(.5);opacity:0}40%{opacity:1}100%{transform:translateY(-50px) scaleY(1.2) skewX(10deg);opacity:0}}
+.course .txt{position:relative;margin-top:28px;opacity:0;transform:translateY(24px);transition:opacity .9s .35s,transform 1s .35s var(--ease)}
+.course.in .txt{opacity:1;transform:none}
+.course h2{font-size:clamp(2.4rem,10vw,4.6rem);line-height:1;margin:10px 0 10px}
+.course p{color:var(--dim);max-width:36ch;margin:0 auto;line-height:1.6}
+.course .price{display:inline-block;margin-top:14px;font-family:var(--serif);font-size:1.3rem;color:var(--gold)}
+.spin-hint{display:block;margin-top:10px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+
+.rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .5s}
+.rail.on{opacity:1}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase}
+.rail a span{opacity:0;transition:opacity .4s}
+.rail a i{width:8px;height:8px;border-radius:50%;border:1px solid var(--cream);transition:background .4s,transform .4s}
+.rail a.on i{background:var(--cream);transform:scale(1.3)}
+.rail a.on span{opacity:.8}
+@media (max-width:759px){.rail{right:8px}.rail a span{display:none}}
+
+/* menu + booking */
+.after{background:#16120f;position:relative;z-index:1}
+section.pad{padding:80px 0}
+.menu-tabs{display:flex;gap:22px;margin:22px 0 10px;border-bottom:1px solid rgba(244,234,216,.15)}
+.menu-tabs button{padding:12px 0;font-family:var(--serif);font-size:1.2rem;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}
+.menu-tabs button[aria-selected=true]{color:var(--cream);border-color:var(--gold)}
+.items{list-style:none}
+.items li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:18px 0;border-bottom:1px dashed rgba(244,234,216,.14)}
+.items b{font-family:var(--serif);font-weight:400;font-size:1.2rem}
+.items span{font-family:var(--serif);color:var(--gold);font-size:1.1rem}
+.items p{color:var(--dim);font-size:.86rem}
+.res{margin-top:10px;border:1px solid rgba(216,178,106,.35);border-radius:28px;padding:26px 18px;background:linear-gradient(160deg,rgba(216,178,106,.1),transparent 60%)}
+.res h2{font-size:clamp(2.2rem,8vw,3.4rem);line-height:1}
+.res .lab{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:22px 0 10px}
+.party{display:flex;align-items:center;gap:18px}
+.party button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,234,216,.35);font-size:1.3rem}
+.party b{font-family:var(--serif);font-size:2.4rem;font-weight:400;min-width:1.4ch;text-align:center}
+.pick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.pick button{flex:none;padding:11px 15px;border-radius:14px;border:1px solid rgba(244,234,216,.2);font-size:.86rem;line-height:1.25}
+.pick button b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:400}
+.pick button[aria-pressed=true]{background:var(--cream);color:#16120f}
+.occ{display:flex;gap:8px;flex-wrap:wrap}
+.occ button{padding:9px 14px;border-radius:99px;border:1px dashed rgba(244,234,216,.3);font-size:.84rem}
+.occ button[aria-pressed=true]{border-style:solid;border-color:var(--gold);color:var(--gold)}
+.res .btn{width:100%;margin-top:24px;background:var(--gold)}
+.res .sum{margin-top:16px;color:var(--dim);font-size:.9rem;min-height:1.4em}
+.hours{display:grid;gap:12px;margin-top:30px}
+.hours div{padding:20px;border-radius:20px;border:1px solid rgba(244,234,216,.12)}
+.hours b{font-family:var(--serif);font-weight:400;font-size:1.2rem;display:block;margin-bottom:6px}
+.hours p{color:var(--dim);font-size:.88rem;line-height:1.6}
+footer{padding:30px 0 110px;text-align:center;color:var(--dim);font-size:.76rem}
+
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:flex;gap:8px;transform:translateY(140%);transition:transform .5s var(--ease)}
+.dock.on{transform:none}
+.dock .btn{flex:1;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.dock .wa{flex:none;background:#1f9d55;color:#fff}
+
+.pm{position:fixed;inset:0;z-index:90;display:grid;place-items:end center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.pm.on{opacity:1;pointer-events:auto}
+.pm-card{width:min(440px,100%);background:#f4ead8;color:#16120f;border-radius:24px 24px 0 0;padding:26px 22px 30px;transform:translateY(40px);transition:transform .45s var(--ease)}
+.pm.on .pm-card{transform:none}
+.pm-card .kicker{color:#8a6a2a}
+.pm-card h3{font-size:1.7rem;margin:6px 0 8px}
+.pm-card p{color:#5a5046;font-size:.9rem;line-height:1.5}
+.pm-card pre{white-space:pre-wrap;font-family:var(--sans);font-size:.88rem;background:#dcf5e3;border-radius:16px 16px 16px 4px;padding:14px;margin:14px 0;color:#0f3d24;line-height:1.45}
+.pm-card .btn{width:100%;background:#16120f;color:#f4ead8}
+.pm-card .fine{font-size:.72rem;text-align:center;margin-top:12px;color:#7a6f63}
+
+@media (min-width:760px){
+  .bar{padding:22px 40px}
+  .course{grid-template-columns:1fr 1fr;text-align:left;gap:60px;padding:80px 8vw}
+  .course .txt{margin-top:0}
+  .course p{margin:0}
+  .course:nth-of-type(even) .plate{order:2}
+  .rail{right:28px}
+  .rail a span{opacity:.35}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .res{padding:40px}
+  .hours{grid-template-columns:repeat(3,1fr)}
+  .dock{left:auto;right:24px;bottom:24px;width:320px}
+  .pm{place-items:center}.pm-card{border-radius:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.plate,.course .txt{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top">XYZA<small>Bistro</small></a>
+  <a class="btn" href="#book">Reserve</a>
+</header>
+
+<nav class="rail" id="rail" aria-label="Courses"></nav>
+
+<main id="top">
+<section class="open" data-bg="#16120f">
+  <div>
+    <p class="kicker">XYZA Bistro · Dinner Tue–Sat</p>
+    <h1>An evening,<br><i>course by course.</i></h1>
+    <p>Scroll down and the room changes with every plate. That's dinner here: unhurried, seasonal, and made for staying a while.</p>
+    <div class="row"><a class="btn" href="#book">Book a table</a><a class="btn ghost" href="#c1">Tonight's menu</a></div>
+  </div>
+  <span class="down">Scroll</span>
+</section>
+
+<div id="courses"></div>
+
+<div class="after">
+<section class="pad" id="menu">
+  <div class="wrap grid2">
+    <div>
+      <p class="kicker">The full menu</p>
+      <h2 style="font-size:clamp(2.4rem,9vw,3.8rem);line-height:1">Something for everyone at the table.</h2>
+      <div class="menu-tabs" role="tablist" id="mtabs"></div>
+      <ul class="items" id="items"></ul>
+      <p style="color:var(--dim);font-size:.8rem;margin-top:14px">Dishes and prices are placeholders. Your menu can be edited from your phone.</p>
+    </div>
+    <div class="res" id="book">
+      <p class="kicker">Reservations</p>
+      <h2>Save us a seat.</h2>
+      <span class="lab">How many?</span>
+      <div class="party"><button id="pm1" aria-label="Fewer people">−</button><b id="pn">2</b><button id="pp1" aria-label="More people">+</button></div>
+      <span class="lab">Which evening?</span>
+      <div class="pick" id="days"></div>
+      <span class="lab">What time?</span>
+      <div class="pick" id="times"></div>
+      <span class="lab">Celebrating?</span>
+      <div class="occ" id="occ"><button aria-pressed="false">Birthday</button><button aria-pressed="false">Anniversary</button><button aria-pressed="false">Business</button><button aria-pressed="false">Just because</button></div>
+      <button class="btn" id="go">Request table</button>
+      <p class="sum" id="sum"></p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap hours">
+    <div><b>Find us</b><p>[Street address]<br>[Suburb, City]<br>[Parking notes]</p></div>
+    <div><b>Open</b><p>Tue–Thu · [hours]<br>Fri–Sat · [hours]<br>Sun–Mon · closed</p></div>
+    <div><b>Private dining</b><p>Year-end functions and birthdays. Tell us your date and we'll send options.</p></div>
+  </div>
+</section>
+<footer>XYZA Bistro is an example business. Concept template by <a href="https://automation247.co.za" target="_blank" rel="noopener">Automation247</a>.</footer>
+</div>
+</main>
+
+<div class="dock" id="dock">
+  <a class="btn" href="#book">Book a table</a>
+  <button class="btn wa" data-wa="Hi XYZA Bistro! Do you have a table for 2 tonight?" aria-label="WhatsApp us">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  </button>
+</div>
+
+<div class="pm" id="pm" aria-hidden="true">
+  <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmT">
+    <p class="kicker">Concept preview</p>
+    <h3 id="pmT"></h3>
+    <p id="pmB"></p>
+    <pre id="pmM"></pre>
+    <button class="btn" id="pmX">Got it</button>
+    <p class="fine">No real number is used in this template.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pm = document.getElementById('pm'), pmT = document.getElementById('pmT'), pmB = document.getElementById('pmB'), pmM = document.getElementById('pmM'), pmX = document.getElementById('pmX'), last;
+  function pop(t, b, m){ last = document.activeElement; pmT.textContent = t; pmB.textContent = b; pmM.textContent = m; pm.classList.add('on'); pm.setAttribute('aria-hidden','false'); pmX.focus(); }
+  function unpop(){ pm.classList.remove('on'); pm.setAttribute('aria-hidden','true'); if (last) last.focus(); }
+  pmX.onclick = unpop; pm.onclick = function(e){ if (e.target === pm) unpop(); };
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') unpop(); });
+  document.querySelectorAll('[data-wa]').forEach(function(b){ b.onclick = function(){ pop('This opens WhatsApp', 'On your live site, this opens a chat with your number, message already typed:', b.dataset.wa); }; });
+
+  /* ---------- plate illustrations (simple, top-down) ---------- */
+  function plate(inner, rim){
+    return '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="' + (rim || '#f3efe7') + '"/><circle cx="200" cy="200" r="150" fill="#fbf8f2"/><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="6"/><circle cx="200" cy="200" r="190" fill="none" stroke="rgba(0,0,0,.05)" stroke-width="2"/>' + inner + '</svg>';
+  }
+  function scatter(n, r0, r1, fn){ var s = ''; for (var i = 0; i < n; i++){ var a = i * 2.399, r = r0 + (r1 - r0) * ((i * 37) % n) / n; s += fn(200 + Math.cos(a) * r, 200 + Math.sin(a) * r, i); } return s; }
+  var starter = plate(scatter(26, 10, 95, function(x, y, i){ return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (22 - i % 3 * 4) + '" ry="12" fill="' + ['#5f8f3e','#7fae4f','#3f6e2d','#9cc265'][i % 4] + '" transform="rotate(' + (i * 47) + ' ' + x + ' ' + y + ')"/>'; }) +
+    scatter(7, 30, 80, function(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#d8432f"/><circle cx="' + (x - 4) + '" cy="' + (y - 4) + '" r="4" fill="#ff8a6e"/>'; }) +
+    scatter(9, 20, 90, function(x, y){ return '<rect x="' + x + '" y="' + y + '" width="14" height="10" rx="2" fill="#f4f0e0" transform="rotate(20 ' + x + ' ' + y + ')"/>'; }) +
+    '<path d="M130 290 Q200 320 280 280" stroke="#7a5a1a" stroke-width="4" fill="none" opacity=".5"/>');
+  var main = plate('<path d="M110 230 Q200 330 300 220" stroke="#6b1e12" stroke-width="26" fill="none" stroke-linecap="round" opacity=".85"/>' +
+    '<path d="M140 150 Q190 110 255 140 Q290 175 255 215 Q200 245 150 215 Q115 185 140 150Z" fill="#7a3a22"/><path d="M150 160 Q195 130 245 150" stroke="#4a1f12" stroke-width="5" fill="none"/><path d="M155 185 Q200 160 250 180" stroke="#4a1f12" stroke-width="5" fill="none"/><path d="M162 208 Q200 190 240 205" stroke="#4a1f12" stroke-width="5" fill="none"/>' +
+    scatter(6, 100, 115, function(x, y, i){ return '<rect x="' + (x - 22) + '" y="' + (y - 5) + '" width="44" height="10" rx="5" fill="#4f8a3a" transform="rotate(' + (i * 30 + 10) + ' ' + x + ' ' + y + ')"/>'; }) +
+    '<circle cx="270" cy="260" r="16" fill="#e7b04a"/><circle cx="245" cy="275" r="13" fill="#e7b04a"/><circle cx="292" cy="238" r="11" fill="#d9952a"/>', '#2a2522');
+  var dessert = plate('<circle cx="200" cy="200" r="88" fill="#b07a3e"/><circle cx="200" cy="200" r="76" fill="#3b1d14"/><circle cx="185" cy="185" r="30" fill="#5a2d1e" opacity=".5"/>' +
+    scatter(8, 40, 60, function(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#c2203f"/><circle cx="' + (x - 3) + '" cy="' + (y - 3) + '" r="2.5" fill="#ff7a90"/>'; }) +
+    '<circle cx="200" cy="200" r="14" fill="#fff6e6"/><path d="M200 200 l8 -18 l8 4z" fill="#5fae5a"/>' +
+    scatter(16, 110, 135, function(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="3" fill="#7a2a3a" opacity=".7"/>'; }), '#1e1a1c');
+  var drink = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="#0f1c2c"/><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="200" cy="200" r="140" fill="#d9a441" opacity=".9"/><circle cx="200" cy="200" r="140" fill="url(#none)"/>' +
+    '<circle cx="230" cy="170" r="48" fill="#f7e27a"/><circle cx="230" cy="170" r="42" fill="#fff3a8"/>' + [0,1,2,3,4,5,6,7].map(function(i){ return '<path d="M230 170 L' + (230 + Math.cos(i * .785) * 40) + ' ' + (170 + Math.sin(i * .785) * 40) + '" stroke="#f2d65a" stroke-width="3"/>'; }).join('') +
+    '<rect x="140" y="210" width="44" height="44" rx="8" fill="rgba(255,255,255,.45)" transform="rotate(18 162 232)"/><rect x="200" y="240" width="40" height="40" rx="8" fill="rgba(255,255,255,.35)" transform="rotate(-12 220 260)"/>' +
+    '<path d="M140 120 q10 -20 20 0 q10 20 20 0" stroke="#4fa06a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';
+
+  var courses = [
+    {k:'Starter', bg:'#22331f', svg:starter, t:'Garden & citrus', d:'Leaves from [your local farm], roasted tomato, crumbled cheese and a sharp citrus dressing.', p:'R115', hot:false},
+    {k:'Main', bg:'#3d1712', svg:main, t:'Fire & smoke', d:'Flame-grilled sirloin, red wine jus, charred greens and crisp potatoes.', p:'R265', hot:true},
+    {k:'Dessert', bg:'#2a1820', svg:dessert, t:'Dark & sweet', d:'Bitter chocolate tart, fresh berries, a spoon of cream. Worth saving room for.', p:'R95', hot:false},
+    {k:'Drinks', bg:'#0f1d30', svg:drink, t:'Last round', d:'House cocktails, local wines by the glass and proper coffee to finish.', p:'R85', hot:false}
+  ];
+  var holder = document.getElementById('courses'), rail = document.getElementById('rail');
+  holder.innerHTML = courses.map(function(c, i){
+    return '<section class="course" id="c' + (i + 1) + '" data-bg="' + c.bg + '"><span class="num" aria-hidden="true">0' + (i + 1) + '</span>' +
+      '<div class="plate" data-spin>' + (c.hot ? '<div class="steam"><i></i><i></i><i></i></div>' : '') + c.svg + '</div>' +
+      '<div class="txt"><p class="kicker">Course 0' + (i + 1) + ' · ' + c.k + '</p><h2>' + c.t + '</h2><p>' + c.d + '</p><span class="price ph">' + c.p + '</span><span class="spin-hint">drag the plate to turn it</span></div></section>';
+  }).join('');
+  rail.innerHTML = courses.map(function(c, i){ return '<a href="#c' + (i + 1) + '"><span>' + c.k + '</span><i></i></a>'; }).join('');
+
+  // the room changes colour with each course
+  var meta = document.querySelector('meta[name=theme-color]'), sects = document.querySelectorAll('[data-bg]');
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(e){
+      if (e.isIntersecting){
+        var s = e.target; s.classList.add('in');
+        document.body.style.backgroundColor = s.dataset.bg; meta.content = s.dataset.bg;
+        var idx = [].indexOf.call(document.querySelectorAll('.course'), s);
+        rail.classList.toggle('on', idx >= 0);
+        [].forEach.call(rail.children, function(a, j){ a.classList.toggle('on', j === idx); });
+      }
+    });
+  }, {threshold:.55});
+  sects.forEach(function(s){ io.observe(s); });
+  var after = document.querySelector('.after');
+  new IntersectionObserver(function(en){ if (en[0].isIntersecting){ document.body.style.backgroundColor = '#16120f'; rail.classList.remove('on'); } }, {threshold:.1}).observe(after);
+
+  // drag to turn a plate
+  document.querySelectorAll('[data-spin]').forEach(function(p){
+    var start = null, base = 0, angle0 = 0;
+    function ang(e){ var r = p.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; }
+    p.addEventListener('pointerdown', function(e){ start = ang(e); angle0 = base; p.classList.add('dragging'); p.setPointerCapture(e.pointerId); });
+    p.addEventListener('pointermove', function(e){ if (start === null) return; base = angle0 + ang(e) - start; p.style.setProperty('--spin', base + 'deg'); });
+    p.addEventListener('pointerup', function(){ start = null; p.classList.remove('dragging'); });
+    p.addEventListener('pointercancel', function(){ start = null; p.classList.remove('dragging'); });
+  });
+
+  var dock = document.getElementById('dock');
+  addEventListener('scroll', function(){ dock.classList.toggle('on', scrollY > innerHeight * .8); document.querySelector('.bar').classList.toggle('solid', after.getBoundingClientRect().top < 60); }, {passive:true});
+
+  /* ---------- menu tabs ---------- */
+  var M = {
+    'Small plates':[['Bread & butter','House loaf, cultured butter, sea salt','R55'],['Crispy calamari','Lemon, aioli, chilli','R95'],['Garden & citrus','Leaves, tomato, citrus dressing','R115']],
+    'Mains':[['Fire & smoke','Sirloin, red wine jus, greens','R265'],['Line fish','Catch of the day, butter sauce','R225'],['Mushroom risotto','Parmesan, thyme, truffle oil','R175']],
+    'Sweet':[['Dark & sweet','Chocolate tart, berries, cream','R95'],['Malva pudding','Custard, toffee sauce','R85']],
+    'Drinks':[['House cocktail','Ask what we\'re shaking tonight','R85'],['Wine by the glass','Local reds and whites','R65'],['Flat white','Or anything from the machine','R35']]
+  };
+  var mt = document.getElementById('mtabs'), items = document.getElementById('items');
+  Object.keys(M).forEach(function(k){ var b = document.createElement('button'); b.setAttribute('role','tab'); b.textContent = k; b.onclick = function(){ tab(k); }; mt.appendChild(b); });
+  function tab(k){
+    [].forEach.call(mt.children, function(b){ b.setAttribute('aria-selected', b.textContent === k); });
+    items.innerHTML = M[k].map(function(i){ return '<li><b>' + i[0] + '</b><span class="ph">' + i[2] + '</span><p>' + i[1] + '</p></li>'; }).join('');
+  }
+  tab('Small plates');
+
+  /* ---------- reservations ---------- */
+  var n = 2, day = null, time = null, occ = null;
+  pm1.onclick = function(){ n = Math.max(1, n - 1); pn.textContent = n; };
+  pp1.onclick = function(){ n = Math.min(12, n + 1); pn.textContent = n; };
+  function chooser(el, items, cb){
+    el.innerHTML = items.map(function(i){ return '<button aria-pressed="false" data-v="' + i.v + '">' + i.h + '</button>'; }).join('');
+    el.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; [].forEach.call(el.children, function(x){ x.setAttribute('aria-pressed', x === b); }); cb(b.dataset.v); };
+  }
+  var dn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], d = new Date(), ds = [];
+  while (ds.length < 8){ if (d.getDay() > 1) ds.push({v: (ds.length === 0 && d.toDateString() === new Date().toDateString() ? 'Tonight' : dn[d.getDay()] + ' ' + d.getDate() + ' ' + d.toLocaleString('en-ZA',{month:'short'})), h: dn[d.getDay()] + '<b>' + d.getDate() + '</b>'}); d.setDate(d.getDate() + 1); }
+  chooser(document.getElementById('days'), ds, function(v){ day = v; });
+  chooser(document.getElementById('times'), ['18:00','18:30','19:00','19:30','20:00','20:30'].map(function(t){ return {v:t, h:t}; }), function(v){ time = v; });
+  var occEl = document.getElementById('occ');
+  occEl.onclick = function(e){ var b = e.target.closest('button'); if (!b) return; var was = b.getAttribute('aria-pressed') === 'true'; [].forEach.call(occEl.children, function(x){ x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', !was); occ = was ? null : b.textContent; };
+  go.onclick = function(){
+    if (!day || !time){ sum.textContent = 'Pick an evening and a time first.'; return; }
+    sum.textContent = '';
+    pop('Table request ready', 'On your live site this goes to your bookings inbox or WhatsApp, and the guest gets an automatic confirmation. They would send:', 'Hi XYZA Bistro!\nTable for ' + n + ' · ' + day + ' at ' + time + (occ ? '\nOccasion: ' + occ : '') + '\nName: ');
+  };
+})();
+</script>
+</body>
+</html>
