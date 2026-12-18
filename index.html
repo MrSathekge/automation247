@@ -1420,6 +1420,18 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
           </span>
         </label>
 
+        <label class="it-opt" for="wkGads">
+          <input type="checkbox" id="wkGads" class="opt-input wgads" data-price="1800" data-setup="2500" data-label="Google Ads setup">
+          <span class="it-opt-card">
+            <span class="it-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="it-opt-body">
+              <span class="it-opt-name">Google Business Profile and Ads &mdash; R1 800 a month</span>
+              <span class="it-opt-note">Your Google Business Profile kept up to date, your ads checked every week, wasted searches blocked, bids and areas adjusted, and a short monthly report. R2 500 once-off to set up. Your ad budget is paid by you straight to Google. Month to month, cancel any time.</span>
+            </span>
+            <span class="it-opt-cost dim">optional</span>
+          </span>
+        </label>
+
         <p class="it-fine">Half up front, and the rest when it goes live &mdash; or spread it over up to 4 months at no extra cost. You own everything at the end &mdash; the domain, the code, the accounts.</p>
         <p class="it-fine">Not sure what&rsquo;s wrong with your current site? <a href="#webquote">Send us the link</a> and we&rsquo;ll tell you what we&rsquo;d fix &mdash; free.</p>
 
@@ -1772,6 +1784,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
   var note  = document.getElementById('wSumNote');
   var sel   = document.getElementById('wpack');
   var cTag  = document.getElementById('wCareTag');
+  var gads  = document.getElementById('wkGads');
   var careForced = false, carePref = false;
   if(!pkgs.length || !lines) return;
 
@@ -1787,7 +1800,15 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
       var from = chosen.dataset.from ? 'from ' : '';
       var b = document.createElement('span'); b.textContent = from + rand(Number(chosen.dataset.price));
       li.appendChild(a); li.appendChild(b); lines.appendChild(li);
-      total.textContent = from + rand(Number(chosen.dataset.price));
+      var sum = Number(chosen.dataset.price);
+      if(gads && gads.checked){
+        var gl = document.createElement('li');
+        var ga = document.createElement('span'); ga.textContent = gads.dataset.label;
+        var gb = document.createElement('span'); gb.textContent = rand(Number(gads.dataset.setup));
+        gl.appendChild(ga); gl.appendChild(gb); lines.appendChild(gl);
+        sum += Number(gads.dataset.setup);
+      }
+      total.textContent = from + rand(sum);
       note.textContent  = 'Handed over in ' + chosen.dataset.weeks + '.';
       if(sel){
         var has = Array.prototype.some.call(sel.options, function(o){ return o.value === chosen.dataset.value; });
@@ -1811,12 +1832,14 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
         if(cTag) cTag.textContent = 'optional';
       }
     }
-    var on = care && care.checked;
-    cRow.hidden = !on;
-    if(on) cAmt.textContent = rand(Number(care.dataset.price)) + ' a month';
+    var monthly = (care && care.checked ? Number(care.dataset.price) : 0)
+                + (gads && gads.checked ? Number(gads.dataset.price) : 0);
+    cRow.hidden = !monthly;
+    if(monthly) cAmt.textContent = rand(monthly) + ' a month';
   }
 
   pkgs.forEach(function(o){ o.addEventListener('change', update); });
+  if(gads) gads.addEventListener('change', update);
   if(care) care.addEventListener('change', function(){
     if(!careForced) carePref = care.checked;
     update();
