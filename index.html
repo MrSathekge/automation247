@@ -2634,6 +2634,7 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
 
   function render(){
     var id = location.hash.slice(1);
+    if(id === 'pricing') id = 'it-pricing';   /* the Google ad's "See Our Prices" link */
     var view = 'services';
     if(id && id !== 'top'){
       if(VIEWS.indexOf(id) !== -1 && els[id]) view = id;
