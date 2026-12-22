@@ -323,29 +323,6 @@ input:focus,select:focus{border-color:var(--it-accent);outline:none}
   .it-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
 }
 
-/* work cards — the one you are reading lifts, the rest step back */
-.it-rows{margin-top:26px;border-top:0;display:flex;flex-direction:column;gap:14px}
-/* A case study that needs a second paragraph should not run the two together.
-   Scoped to #services because "#services p{margin:0}" is an id selector and
-   beats a plain class rule however late it appears. */
-#services .it-row p + p{margin-top:10px}
-.it-row{display:flex;gap:26px;align-items:flex-start;justify-content:space-between;min-width:0;
-  background:var(--it-panel);border:1px solid var(--it-line);border-radius:10px;
-  padding:26px 28px;opacity:.55;
-  transition:opacity .22s ease, transform .22s ease, border-color .22s ease, box-shadow .22s ease;
-  will-change:transform}
-.it-row.is-focus{opacity:1;transform:scale(1.015);border-color:var(--it-accent);
-  box-shadow:0 18px 40px -26px rgba(0,0,0,.55)}
-.it-row.is-focus .it-tag{border-color:var(--it-accent);color:var(--it-accent)}
-@media (max-width:700px){.it-row{flex-direction:column;gap:12px;padding:22px}
-  .it-row.is-focus{transform:none}}
-@media (prefers-reduced-motion:reduce){
-  .it-row{opacity:1;transition:none}
-  .it-row.is-focus{transform:none}
-}
-/* nothing dimmed before the script runs */
-.it-rows:not(.js-ready) .it-row{opacity:1}
-
 /* trust */
 .it-trust{margin-top:30px;border:1px solid var(--it-line);border-radius:8px;
   background:var(--it-sunk);padding:24px 26px;max-width:62rem}
@@ -632,13 +609,6 @@ input:focus,select:focus{border-color:var(--it-accent);outline:none}
 .it-opt-cost,#wSumTotal,#wSumCareAmt{white-space:nowrap}
 
 
-/* a portfolio piece you can actually go and look at */
-.it-visit{color:inherit;text-decoration:none;border-bottom:1px solid var(--it-line);
-  display:inline-flex;align-items:center;gap:6px}
-.it-visit:hover{color:var(--it-accent);border-bottom-color:var(--it-accent)}
-.it-visit svg{flex:none;opacity:.7}
-#services .it-row p .it-visit{color:var(--it-accent);border-bottom-color:transparent;font-weight:600}
-#services .it-row p .it-visit:hover{border-bottom-color:var(--it-accent)}
 
 
 /* points at the rates below rather than offering a fourth box to tick */
@@ -1128,50 +1098,82 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
 
   <section class="wrap it-section" id="it-work">
     <span class="it-eyebrow">// selected work</span>
+    <div class="wk-head">
     <h2>Systems we&rsquo;ve built</h2>
+    <div class="wk-nav">
+      <button class="wk-btn" type="button" id="wkPrev" aria-label="Previous projects" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="wk-btn" type="button" id="wkNext" aria-label="More projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    </div>
 
-    <div class="it-rows" id="itRows">
-      <div class="it-row">
-        <div style="min-width:0">
+    <style>
+      #services .wk-list{display:flex;gap:16px;margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 2px 8px;scrollbar-width:none}
+      #services .wk-list::-webkit-scrollbar{display:none}
+      #services .wk-list:focus-visible{outline:2px solid var(--it-accent);outline-offset:4px;border-radius:10px}
+      #services .wk-card{flex:0 0 calc((100% - 32px) / 2.4);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--it-panel);border:1px solid var(--it-line);border-radius:10px;overflow:hidden;transition:border-color .2s}
+      #services .wk-card:hover{border-color:var(--it-accent)}
+      #services .wk-shot{aspect-ratio:16/10;background:var(--it-sunk);overflow:hidden;color:var(--it-faint);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--it-line)}
+      #services .wk-shot a,#services .wk-shot img{display:block;width:100%;height:100%}
+      #services .wk-shot img{object-fit:cover;object-position:top}
+      #services .wk-shot svg{width:78%;height:auto}
+      #services .wk-hi{color:var(--it-accent)}
+      #services .wk-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+      #services .wk-tag{font-family:var(--it-mono);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--it-accent)}
+      #services .wk-body h3{font-size:18px;font-weight:600;margin:0}
+      #services .wk-body p{font-size:14.5px;line-height:1.55;color:var(--it-dim);margin:0}
+      #services .wk-go{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--it-accent);text-decoration:none}
+      #services .wk-go:hover{text-decoration:underline}
+      #services .wk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+      #services .wk-nav{display:flex;flex:none;gap:10px}
+      #services .wk-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--it-line);background:var(--it-panel);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
+      #services .wk-btn:hover:not(:disabled){border-color:var(--it-accent);color:var(--it-accent)}
+      #services .wk-btn:disabled{opacity:.35;cursor:default}
+      #services .wk-swipe{display:none}
+      @media (max-width:1000px){#services .wk-card{flex-basis:calc((100% - 16px) / 1.6)}}
+      @media (max-width:640px){
+        #services .wk-list{gap:12px;margin:22px -20px 0;padding:0 20px 6px;scroll-padding-left:20px}
+        #services .wk-card{flex-basis:82%}
+        #services .wk-nav{display:none}
+        #services .wk-swipe{display:block;margin-top:14px;font-family:var(--it-mono);font-size:12px;letter-spacing:.6px;color:var(--it-faint)}
+      }
+    </style>
+    <div class="wk-list" id="wkList" tabindex="0" role="group" aria-label="Systems we have built, scrolls sideways">
+      <article class="wk-card">
+        <div class="wk-shot"><a href="https://carebounce.co.za" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/hire-and-quoting.jpg" alt="" decoding="async" width="960" height="600"></a></div>
+        <div class="wk-body">
+          <span class="wk-tag">live</span>
+          <h3>CaRe Bounce &mdash; hire and quoting</h3>
+          <p>A hire business in Gauteng. Live pricing that adds up as you tick items, a delivery fee worked out from the customer&rsquo;s suburb, a quote form wired to the same numbers, and the terms of hire on their own page.</p>
+          <a class="wk-go" href="https://carebounce.co.za" target="_blank" rel="noopener">Visit the site <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+      <article class="wk-card">
+        <div class="wk-shot"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="62" y="38" width="196" height="124" rx="8"/><path d="M62 62h196M82 86h84M82 108h64M82 130h76"/><g class="wk-hi"><circle cx="208" cy="108" r="24"/><path d="m197 108 8 8 14-16"/></g></svg></div>
+        <div class="wk-body">
+          <span class="wk-tag">client project</span>
           <h3>Fraud review &amp; reporting platform</h3>
           <p>Replaces a stack of jobs an agent used to work through by hand, and takes the human error out with them. Work queues and scoring, records reconciled against an outside provider, AI workers that sign in to partner platforms overnight, and reporting that assembles and sends itself.</p>
         </div>
-        <span class="it-tag">client project</span>
-      </div>
-
-      <div class="it-row">
-        <div style="min-width:0">
-          <h3><a class="it-visit" href="https://carebounce.co.za" target="_blank" rel="noopener">CaRe Bounce &mdash; hire and quoting
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a></h3>
-          <p>A hire business in Gauteng. Live pricing that adds up as you tick items, a delivery fee worked out from the customer&rsquo;s suburb, a quote form wired to the same numbers, and the terms of hire on their own page. <a class="it-visit" href="https://carebounce.co.za" target="_blank" rel="noopener">Go and have a look</a>.</p>
-        </div>
-        <span class="it-tag">live</span>
-      </div>
-
-      <div class="it-row" id="it-petal">
-        <div style="min-width:0">
+      </article>
+      <article class="wk-card" id="it-petal">
+        <div class="wk-shot"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="52" y="44" width="150" height="112" rx="8"/><path d="M52 66h150"/><rect x="68" y="80" width="50" height="36" rx="4"/><rect x="134" y="80" width="50" height="36" rx="4"/><path d="M68 130h38M134 130h38"/><g class="wk-hi"><rect x="218" y="58" width="52" height="98" rx="9"/><path d="M230 98h28v30h-28zM230 108h28M244 98v30M244 98c-10-12-16 0 0 0 10-12 16 0 0 0"/></g></svg></div>
+        <div class="wk-body">
+          <span class="wk-tag">concept</span>
           <h3>Petal &amp; Twine &mdash; shop and app</h3>
           <p>A handmade gift-box shop designed end to end: storefront, product pages, cart, checkout, order confirmation and a member account with points &mdash; then the whole thing again as a mobile app.</p>
         </div>
-        <span class="it-tag">concept</span>
-      </div>
-
-      <div class="it-row" id="it-tv">
-        <div style="min-width:0">
+      </article>
+      <article class="wk-card" id="it-tv">
+        <div class="wk-shot"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="50" y="48" width="140" height="86" rx="7"/><path d="M96 154h48M120 134v20"/><path d="M204 92c6 6 6 14 0 20M214 84c10 10 10 26 0 36"/><g class="wk-hi"><rect x="236" y="54" width="46" height="92" rx="9"/><path d="M259 74v44M249 104h20"/></g></svg></div>
+        <div class="wk-body">
+          <span class="wk-tag">personal project</span>
           <h3>A TV with no API &mdash; volume control over Wi-Fi</h3>
-          <p>A budget smart TV running a stripped-back Android: no Google remote service, no wireless debugging,
-          nothing documented. Every standard route was shut. Scanning the network established what the device
-          actually was, and a test against the live TV proved the obvious route &mdash; DLNA volume control
-          &mdash; did nothing at all, before a day went into building on it. The answer was a small Python
-          server running on the TV itself and a phone web page that saves to the home screen. One line to
-          install. The whole thing &mdash; diagnosis, dead end and build &mdash; took under two hours.</p>
-          <p>The point is not the television. It is the same problem as a supplier portal with no export:
-          no supported way in, and a way in found anyway.</p>
+          <p>A budget smart TV with no supported way to control it from a phone. Every standard route was shut, so we put a small server on the TV itself and a web page on the phone&rsquo;s home screen. Under two hours, start to finish.</p>
+          <p>It is the same problem as a supplier portal with no export: no supported way in, and a way in found anyway.</p>
         </div>
-        <span class="it-tag">personal project</span>
-      </div>
+      </article>
     </div>
+    <p class="wk-swipe" aria-hidden="true">&larr; swipe to see all 4 &rarr;</p>
 
   </section>
 
@@ -2023,41 +2025,25 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
   });
 })();
 
-/* ---- Automation247: the card on the reading line gets focus ---- */
+/* ---- Automation247: arrows for the sideways list of work ---- */
 (function(){
-  var wrap = document.getElementById('itRows');
-  if(!wrap) return;
-  var rows = Array.prototype.slice.call(wrap.querySelectorAll('.it-row'));
-  if(!rows.length) return;
-
+  var list = document.getElementById('wkList');
+  var prev = document.getElementById('wkPrev'), next = document.getElementById('wkNext');
+  if(!list || !prev || !next) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ rows.forEach(function(r){ r.classList.add('is-focus'); }); return; }
-
-  wrap.classList.add('js-ready');
-
-  function pick(){
-    if(wrap.closest('[hidden]')) return;
-    /* A card takes the highlight as soon as its top crosses a line a little
-       below the middle of the screen, and keeps it until the next card's top
-       does. This used to compare card centres against the middle, so a card
-       only lit once half of it had gone past the middle — later, and later
-       still for a tall card, because the hand-over moved with card height. */
-    var line = window.innerHeight * 0.55, best = null, bestD = Infinity, held = false;
-    rows.forEach(function(r){
-      if(held) return;
-      var b = r.getBoundingClientRect();
-      if(b.top <= line && b.bottom > line){ best = r; held = true; return; }
-      var d = b.top > line ? b.top - line : line - b.bottom;
-      if(d < bestD){ bestD = d; best = r; }
-    });
-    rows.forEach(function(r){ r.classList.toggle('is-focus', r === best); });
+  function step(){ var c = list.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : list.clientWidth; }
+  function go(d){ list.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' }); }
+  function upd(){
+    prev.disabled = list.scrollLeft < 4;
+    next.disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 4;
   }
-  function onScroll(){ pick(); }
-
-  window.addEventListener('scroll', onScroll, { passive:true });
-  window.addEventListener('resize', onScroll);
-  window.addEventListener('hashchange', function(){ setTimeout(pick, 60); });
-  pick();
+  prev.addEventListener('click', function(){ go(-1); });
+  next.addEventListener('click', function(){ go(1); });
+  list.addEventListener('scroll', upd, { passive:true });
+  window.addEventListener('resize', upd);
+  window.addEventListener('hashchange', function(){ setTimeout(upd, 60); });
+  if(window.ResizeObserver) new ResizeObserver(upd).observe(list);
+  upd();
 })();
 
 /* ---- Automation247: the worker panel can be replayed ---- */
