@@ -48,8 +48,8 @@
   if(form) form.addEventListener('submit',function(e){
     e.preventDefault();
     var ok=true, msg=$('.msg',form);
-    ['name','phone'].forEach(function(n){
-      var f=form.elements[n], er=$('#e-'+n), bad=n==='phone'?f.value.replace(/\D/g,'').length<9:!f.value.trim();
+    ['name','phone','email'].forEach(function(n){
+      var f=form.elements[n], er=$('#e-'+n), v=f.value.trim(), bad=n==='phone'?v.replace(/\D/g,'').length<9:n==='email'?!!v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):!v;
       er.hidden=!bad; f.setAttribute('aria-invalid',bad); if(bad&&ok){f.focus();ok=false;}
     });
     if(!ok) return;
@@ -57,6 +57,7 @@
     if(!form.dataset.key){ msg.textContent='Preview only: the form works, but it isn\u2019t connected to Charles\u2019s email yet, so nothing was sent.'; return; }
     var b=$('button',form); b.disabled=true; msg.textContent='Sending\u2026';
     var data=new FormData(form); data.append('access_key',form.dataset.key); data.append('subject','Website enquiry from '+form.elements.name.value.trim()); data.append('from_name','My Medical Cover website');
+    var mail=form.elements.email.value.trim(); if(mail){data.set('email',mail);data.append('replyto',mail);}else data.delete('email');
     fetch('https://api.web3forms.com/submit',{method:'POST',body:data}).then(function(r){return r.json()}).then(function(r){
       if(!r.success) throw 0; form.reset(); msg.textContent='Thank you. Your message has been sent and I\u2019ll be in touch.';
     }).catch(function(){ msg.textContent='Sorry, that didn\u2019t send. Please WhatsApp or call me on 082 698 4950.'; }).then(function(){b.disabled=false});
