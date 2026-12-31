@@ -2711,6 +2711,23 @@ div.it-po-h{font:500 10.5px var(--it-mono);letter-spacing:1px;text-transform:upp
 
   window.addEventListener('hashchange', render);
   render();
+
+  /* Fonts and images change the height after the first jump, so a link such as
+     #pricing lands short on a phone. Line up again, unless the visitor moved. */
+  if(location.hash){
+    var moved = false;
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(e){
+      window.addEventListener(e, function(){ moved = true; }, { passive: true, once: true });
+    });
+    var realign = function(){
+      var id = location.hash.slice(1);
+      if(id === 'pricing') id = 'it-pricing';
+      var t = SECTION_OF[id] && document.getElementById(id);
+      if(t && !moved) t.scrollIntoView();
+    };
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(realign);
+    window.addEventListener('load', realign);
+  }
 })();
 
 
